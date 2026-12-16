@@ -1,0 +1,2663 @@
+[
+  {
+    "id": "prod-satin-slip",
+    "title": "Satin Slip Dress",
+    "price": 189,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/prod-satin-slip.jpg",
+    "affiliateUrl": "https://www.reformation.com/products/satin-slip-dress?utm_source=solene-affiliate",
+    "partnerName": "Reformation",
+    "description": "Bias-cut champagne silk-satin midi slip dress with delicate adjustable rouleau straps and a fluid drape.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Warm Taupe",
+        "hex": "#9E8B7B"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#221D1A"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "spring",
+      "summer",
+      "all-season"
+    ],
+    "tags": [
+      "silk",
+      "satin",
+      "evening",
+      "cocktail",
+      "date night",
+      "minimalist",
+      "dress"
+    ],
+    "isBestSeller": true,
+    "clicks": 42,
+    "createdAt": "2026-10-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-leather-bag",
+    "title": "Luna Leather Bag",
+    "price": 249,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/prod-leather-bag.jpg",
+    "affiliateUrl": "https://www.polene-paris.com/products/luna-leather-tote?ref=solene",
+    "partnerName": "Polène",
+    "description": "Handcrafted full-grain Italian calfskin tote with structured top handles, brushed brass hardware, and suede lining.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season",
+      "winter",
+      "autumn"
+    ],
+    "tags": [
+      "leather",
+      "tote",
+      "work",
+      "everyday",
+      "handbag",
+      "structured"
+    ],
+    "isBestSeller": true,
+    "clicks": 38,
+    "createdAt": "2026-10-02T10:00:00.000Z"
+  },
+  {
+    "id": "prod-pleated-midi",
+    "title": "Pleated Midi Dress",
+    "price": 209,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/prod-pleated-midi.jpg",
+    "affiliateUrl": "https://www.nordstrom.com/s/pleated-midi-dress?siteid=solene_edit",
+    "partnerName": "Nordstrom",
+    "description": "Sunburst-pleated georgette midi dress in burnt terracotta with a flattering wrap-front V-neckline and softly cuffed sleeves.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Forest",
+        "hex": "#2B4635"
+      },
+      {
+        "name": "Onyx",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "season": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "tags": [
+      "pleated",
+      "midi",
+      "long sleeve",
+      "dinner",
+      "wedding guest",
+      "rust",
+      "warm"
+    ],
+    "isNew": true,
+    "isBestSeller": true,
+    "clicks": 54,
+    "createdAt": "2026-10-05T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tailored-blazer",
+    "title": "Tailored Blazer",
+    "price": 229,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/prod-tailored-blazer.jpg",
+    "affiliateUrl": "https://www.massimodutti.com/us/tailored-wool-blazer?aff=solene",
+    "partnerName": "Massimo Dutti",
+    "description": "Single-breasted oatmeal wool-blend blazer with crisp peak lapels, horn buttons, and a relaxed architectural fit.",
+    "colors": [
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      },
+      {
+        "name": "Black",
+        "hex": "#1E1B18"
+      },
+      {
+        "name": "Stone",
+        "hex": "#CBB9A6"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "autumn",
+      "winter",
+      "spring",
+      "all-season"
+    ],
+    "tags": [
+      "blazer",
+      "work",
+      "office",
+      "tailored",
+      "wool",
+      "layering",
+      "jacket"
+    ],
+    "isBestSeller": true,
+    "clicks": 31,
+    "createdAt": "2026-10-06T10:00:00.000Z"
+  },
+  {
+    "id": "prod-strappy-heels",
+    "title": "Luxe Strappy Heels",
+    "price": 169,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/prod-strappy-heels.jpg",
+    "affiliateUrl": "https://www.net-a-porter.com/en-us/shop/product/luxe-strappy-heels?partner=solene",
+    "partnerName": "Net-a-Porter",
+    "description": "Supple tan nappa leather heeled sandals featuring delicate wrap-around ankle straps and a cushioned leather sole.",
+    "colors": [
+      {
+        "name": "Caramel",
+        "hex": "#9C613B"
+      },
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "season": [
+      "spring",
+      "summer"
+    ],
+    "tags": [
+      "heels",
+      "sandals",
+      "evening",
+      "strappy",
+      "leather",
+      "party"
+    ],
+    "isBestSeller": true,
+    "clicks": 27,
+    "createdAt": "2026-10-08T10:00:00.000Z"
+  },
+  {
+    "id": "prod-wool-coat",
+    "title": "Camel Wool Overcoat",
+    "price": 345,
+    "originalPrice": 420,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/prod-wool-coat.jpg",
+    "affiliateUrl": "https://www.cos.com/en_usd/women/camel-wool-overcoat?aff=solene",
+    "partnerName": "COS",
+    "description": "Double-faced brushed merino wool winter coat with wide notch lapels, deep welt pockets, and a belted waist.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#3B2B23"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EAE3D9"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "tags": [
+      "winter",
+      "coat",
+      "wool",
+      "warm",
+      "outerwear",
+      "cold weather",
+      "overcoat",
+      "layering"
+    ],
+    "isNew": true,
+    "isSale": true,
+    "clicks": 63,
+    "createdAt": "2026-11-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-cashmere-knit",
+    "title": "Ribbed Cashmere Turtleneck",
+    "price": 195,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/prod-cashmere-knit.jpg",
+    "affiliateUrl": "https://www.jennikayne.com/products/ribbed-cashmere-turtleneck?ref=solene",
+    "partnerName": "Jenni Kayne",
+    "description": "Plush Grade-A Mongolian cashmere sweater knitted in a cozy Fisherman rib for effortless winter warmth.",
+    "colors": [
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Taupe",
+        "hex": "#A99585"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#2D2926"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "tags": [
+      "winter",
+      "cashmere",
+      "sweater",
+      "knitwear",
+      "warm",
+      "cozy",
+      "turtleneck",
+      "cold weather"
+    ],
+    "isNew": true,
+    "clicks": 49,
+    "createdAt": "2026-11-05T10:00:00.000Z"
+  },
+  {
+    "id": "prod-leather-boots",
+    "title": "Espresso Leather Boots",
+    "price": 275,
+    "originalPrice": 320,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/prod-leather-boots.jpg",
+    "affiliateUrl": "https://www.sezane.com/us/product/espresso-leather-boots?aff=solene",
+    "partnerName": "Sézane",
+    "description": "Artisanal Italian leather winter boots with a sculpted almond toe, stacked wooden block heel, and weather-resistant sole.",
+    "colors": [
+      {
+        "name": "Espresso",
+        "hex": "#3B261D"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1B1918"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "tags": [
+      "winter",
+      "boots",
+      "leather",
+      "warm",
+      "cold weather",
+      "block heel"
+    ],
+    "isSale": true,
+    "clicks": 35,
+    "createdAt": "2026-11-10T10:00:00.000Z"
+  },
+  {
+    "id": "prod-silk-blouse",
+    "title": "Draped Silk Blouse",
+    "price": 158,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/prod-silk-blouse.jpg",
+    "affiliateUrl": "https://www.vince.com/product/draped-silk-blouse?utm_source=solene",
+    "partnerName": "Vince",
+    "description": "Lustrous 100% mulberry silk button-down blouse with relaxed French cuffs and a fluid collar.",
+    "colors": [
+      {
+        "name": "Ivory",
+        "hex": "#F2EDE4"
+      },
+      {
+        "name": "Champagne",
+        "hex": "#D7C4B0"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "all-season",
+      "spring",
+      "autumn"
+    ],
+    "tags": [
+      "silk",
+      "blouse",
+      "office",
+      "work",
+      "shirt",
+      "classic"
+    ],
+    "clicks": 19,
+    "createdAt": "2026-11-14T10:00:00.000Z"
+  },
+  {
+    "id": "prod-gold-earrings",
+    "title": "Sculptural Gold Hoops",
+    "price": 88,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/prod-gold-earrings.jpg",
+    "affiliateUrl": "https://www.mejuri.com/shop/products/sculptural-gold-hoops?ref=solene",
+    "partnerName": "Mejuri",
+    "description": "18k gold vermeil hollow-form hoops designed for featherlight all-day wear with an understated architectural curve.",
+    "colors": [
+      {
+        "name": "18k Gold",
+        "hex": "#D4AF6A"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season",
+      "winter",
+      "summer",
+      "spring",
+      "autumn"
+    ],
+    "tags": [
+      "jewelry",
+      "earrings",
+      "gold",
+      "minimalist",
+      "gift",
+      "accessories"
+    ],
+    "clicks": 24,
+    "createdAt": "2026-11-18T10:00:00.000Z"
+  },
+  {
+    "id": "prod-men-coat",
+    "title": "Men's Wool Overcoat",
+    "price": 325,
+    "audience": "men",
+    "category": "tops",
+    "image": "/images/prod-men-coat.jpg",
+    "affiliateUrl": "https://www.mrporter.com/en-us/mens/wool-overcoat?partner=solene",
+    "partnerName": "MR PORTER",
+    "description": "Tailored heavyweight Italian wool winter overcoat with clean notched lapels and a structured shoulder.",
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#2E2B29"
+      },
+      {
+        "name": "Camel",
+        "hex": "#A97D56"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "tags": [
+      "men",
+      "winter",
+      "coat",
+      "wool",
+      "warm",
+      "outerwear",
+      "formal"
+    ],
+    "isNew": true,
+    "isBestSeller": true,
+    "clicks": 44,
+    "createdAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "prod-men-shirt",
+    "title": "Linen Blend Overshirt",
+    "price": 145,
+    "audience": "men",
+    "category": "tops",
+    "image": "/images/prod-men-shirt.jpg",
+    "affiliateUrl": "https://www.cos.com/en_usd/men/linen-overshirt?aff=solene",
+    "partnerName": "COS",
+    "description": "Relaxed-fit menswear overshirt in breathable organic cotton and linen twill for effortless layering.",
+    "colors": [
+      {
+        "name": "Sand",
+        "hex": "#D5C5B4"
+      },
+      {
+        "name": "Navy",
+        "hex": "#232B38"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "season": [
+      "spring",
+      "summer",
+      "all-season"
+    ],
+    "tags": [
+      "men",
+      "shirt",
+      "overshirt",
+      "casual",
+      "office",
+      "linen"
+    ],
+    "clicks": 29,
+    "createdAt": "2026-11-22T10:00:00.000Z"
+  },
+  {
+    "id": "prod-kids-jacket",
+    "title": "Kids Heritage Jacket",
+    "price": 98,
+    "audience": "kids",
+    "category": "tops",
+    "image": "/images/prod-kids-jacket.jpg",
+    "affiliateUrl": "https://www.bonpoint.com/us/kids-heritage-jacket?ref=solene",
+    "partnerName": "Bonpoint",
+    "description": "Softly lined all-weather kids jacket crafted from durable organic cotton canvas with easy snap closures.",
+    "colors": [
+      {
+        "name": "Warm Khaki",
+        "hex": "#A68B6B"
+      },
+      {
+        "name": "Navy",
+        "hex": "#273244"
+      }
+    ],
+    "sizes": [
+      "4Y",
+      "6Y",
+      "8Y",
+      "10Y"
+    ],
+    "season": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "tags": [
+      "kids",
+      "child",
+      "jacket",
+      "outerwear",
+      "warm",
+      "winter"
+    ],
+    "isNew": true,
+    "clicks": 33,
+    "createdAt": "2026-11-25T10:00:00.000Z"
+  },
+  {
+    "id": "prod-kids-knit",
+    "title": "Kids Striped Knit Sweater",
+    "price": 68,
+    "originalPrice": 85,
+    "audience": "kids",
+    "category": "tops",
+    "image": "/images/prod-kids-knit.jpg",
+    "affiliateUrl": "https://www.zara.com/us/en/kids-striped-knit?aff=solene",
+    "partnerName": "Zara Kids",
+    "description": "Gentle combed-cotton and merino knit sweater for kids, designed for cozy winter warmth and everyday play.",
+    "colors": [
+      {
+        "name": "Cream Stripe",
+        "hex": "#E9DFD3"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      }
+    ],
+    "sizes": [
+      "2Y",
+      "4Y",
+      "6Y",
+      "8Y"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "tags": [
+      "kids",
+      "child",
+      "sweater",
+      "knit",
+      "warm",
+      "winter",
+      "cozy"
+    ],
+    "isSale": true,
+    "clicks": 26,
+    "createdAt": "2026-11-28T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-1",
+    "title": "Ivory Linen Midi Dress",
+    "price": 175,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/prod-w-dress-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/1?ref=solene",
+    "partnerName": "Reformation",
+    "description": "Breathable European linen midi dress with a softly tailored bodice.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "spring"
+    ],
+    "tags": [
+      "linen",
+      "midi",
+      "daytime"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 11,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-2",
+    "title": "Espresso Wrap Dress",
+    "price": 215,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/u-dress-1.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/2?ref=solene",
+    "partnerName": "Nordstrom",
+    "description": "Fluid jersey wrap dress in deep espresso with flared cuffs.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "wrap",
+      "evening",
+      "warm"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 12,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-3",
+    "title": "Champagne Column Gown",
+    "price": 290,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/u-dress-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/3?ref=solene",
+    "partnerName": "Net-a-Porter",
+    "description": "Floor-grazing silk column dress with minimalist bias cut.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "silk",
+      "formal",
+      "evening"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 13,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-4",
+    "title": "Terracotta Shirt Dress",
+    "price": 185,
+    "originalPrice": 222,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/u-dress-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/4?ref=solene",
+    "partnerName": "Massimo Dutti",
+    "description": "Belted poplin shirt dress in warm terracotta for effortless day-to-night wear.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "spring"
+    ],
+    "tags": [
+      "cotton",
+      "belted",
+      "office"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 14,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-5",
+    "title": "Knit Ribbed Midi Dress",
+    "price": 220,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/u-dress-4.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/5?ref=solene",
+    "partnerName": "COS",
+    "description": "Merino wool-blend ribbed sweater dress designed for winter layering.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "wool",
+      "warm",
+      "knit"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 15,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-6",
+    "title": "Silk Halter Slip Dress",
+    "price": 198,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/u-dress-5.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/6?ref=solene",
+    "partnerName": "Vince",
+    "description": "Lustrous mulberry silk halter dress with subtle drape.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "summer"
+    ],
+    "tags": [
+      "silk",
+      "summer",
+      "cocktail"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 16,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-7",
+    "title": "Pleated Georgette Dress",
+    "price": 235,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/u-dress-6.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/7?ref=solene",
+    "partnerName": "Sézane",
+    "description": "Delicately pleated long-sleeve dress with tonal waist tie.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "pleated",
+      "dinner",
+      "long sleeve"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 17,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-dresses-8",
+    "title": "Oatmeal Sweater Dress",
+    "price": 205,
+    "originalPrice": 246,
+    "audience": "women",
+    "category": "dresses",
+    "image": "/images/prod-w-street.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/dresses/8?ref=solene",
+    "partnerName": "Jenni Kayne",
+    "description": "Cozy cashmere-blend midi dress with relaxed turtleneck collar.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "cashmere",
+      "cozy",
+      "warm"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 18,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tops-9",
+    "title": "Merino Crewneck Sweater",
+    "price": 165,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/prod-w-coat-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/tops/9?ref=solene",
+    "partnerName": "COS",
+    "description": "Fine-gauge merino wool crewneck for crisp layering.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "wool",
+      "warm",
+      "sweater"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 19,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tops-10",
+    "title": "Double-Breasted Blazer",
+    "price": 265,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/u-top-1.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/tops/10?ref=solene",
+    "partnerName": "Massimo Dutti",
+    "description": "Structured Italian wool-blend blazer with horn buttons.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "blazer",
+      "office",
+      "tailored"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 20,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tops-11",
+    "title": "Men's Cashmere Cardigan",
+    "price": 240,
+    "audience": "men",
+    "category": "tops",
+    "image": "/images/prod-men-blazer.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/tops/11?ref=solene",
+    "partnerName": "MR PORTER",
+    "description": "Heavyweight ribbed cashmere cardigan in warm charcoal.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "men",
+      "winter",
+      "cashmere",
+      "warm"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 21,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tops-12",
+    "title": "Ivory Poplin Shirt",
+    "price": 135,
+    "originalPrice": 162,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/u-top-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/tops/12?ref=solene",
+    "partnerName": "Vince",
+    "description": "Crisp organic cotton poplin button-down with French cuffs.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "shirt",
+      "office",
+      "classic"
+    ],
+    "isNew": true,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 22,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tops-13",
+    "title": "Kids Merino Pullover",
+    "price": 78,
+    "audience": "kids",
+    "category": "tops",
+    "image": "/images/prod-kids-dress.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/tops/13?ref=solene",
+    "partnerName": "Bonpoint",
+    "description": "Ultra-soft merino knit pullover for cool mornings.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "4Y",
+      "6Y",
+      "8Y",
+      "10Y"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "kids",
+      "winter",
+      "warm",
+      "knit"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 23,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-tops-14",
+    "title": "Camel Belted Coat",
+    "price": 360,
+    "audience": "women",
+    "category": "tops",
+    "image": "/images/u-top-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/tops/14?ref=solene",
+    "partnerName": "Nordstrom",
+    "description": "Longline brushed wool coat with generous notch lapels.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "coat",
+      "wool",
+      "warm"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 24,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-15",
+    "title": "Pleated Wool Trousers",
+    "price": 195,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/cat-bottoms.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/15?ref=solene",
+    "partnerName": "COS",
+    "description": "High-waisted wide-leg tailored trousers in brushed wool.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "trousers",
+      "office",
+      "winter",
+      "wool"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 25,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-16",
+    "title": "Tailored Linen Pants",
+    "price": 155,
+    "originalPrice": 186,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/u-bot-1.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/16?ref=solene",
+    "partnerName": "Reformation",
+    "description": "Relaxed straight-leg trousers in breathable Belgian linen.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "spring"
+    ],
+    "tags": [
+      "linen",
+      "summer",
+      "casual"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 26,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-17",
+    "title": "Satin Bias Midi Skirt",
+    "price": 168,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/u-bot-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/17?ref=solene",
+    "partnerName": "Vince",
+    "description": "Fluid champagne satin midi skirt with concealed elastic waist.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "skirt",
+      "satin",
+      "evening"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 27,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-18",
+    "title": "Men's Wool Flannel Trousers",
+    "price": 210,
+    "audience": "men",
+    "category": "bottoms",
+    "image": "/images/prod-men-trousers.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/18?ref=solene",
+    "partnerName": "MR PORTER",
+    "description": "Classic pleated menswear trousers in Italian wool flannel.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "men",
+      "trousers",
+      "winter",
+      "office"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 28,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-19",
+    "title": "Camel Wide-Leg Culottes",
+    "price": 178,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/u-bot-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/19?ref=solene",
+    "partnerName": "Massimo Dutti",
+    "description": "Cropped wide-leg culottes with front pressed creases.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "culottes",
+      "tailored",
+      "autumn"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 29,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-20",
+    "title": "Ivory Cotton Chinos",
+    "price": 130,
+    "originalPrice": 156,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/u-bot-4.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/20?ref=solene",
+    "partnerName": "COS",
+    "description": "Structured organic twill chinos with a clean tapered leg.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "chinos",
+      "casual",
+      "everyday"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 30,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-21",
+    "title": "Espresso Leather Skirt",
+    "price": 245,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/u-bot-5.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/21?ref=solene",
+    "partnerName": "Sézane",
+    "description": "Supple lambskin A-line midi skirt in deep espresso.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "leather",
+      "skirt",
+      "autumn"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 31,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-22",
+    "title": "Men's Relaxed Linen Trousers",
+    "price": 148,
+    "audience": "men",
+    "category": "bottoms",
+    "image": "/images/prod-men-boots.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/22?ref=solene",
+    "partnerName": "COS",
+    "description": "Drawstring-waist linen trousers for warm-weather ease.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "summer"
+    ],
+    "tags": [
+      "men",
+      "linen",
+      "summer"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 32,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-23",
+    "title": "Kids Organic Twill Pants",
+    "price": 64,
+    "audience": "kids",
+    "category": "bottoms",
+    "image": "/images/prod-kids-pink.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/23?ref=solene",
+    "partnerName": "Zara Kids",
+    "description": "Comfortable elastic-waist cotton twill pants for everyday wear.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "4Y",
+      "6Y",
+      "8Y",
+      "10Y"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "kids",
+      "pants",
+      "casual"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 33,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bottoms-24",
+    "title": "Charcoal Tailored Trousers",
+    "price": 189,
+    "originalPrice": 227,
+    "audience": "women",
+    "category": "bottoms",
+    "image": "/images/u-bot-6.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bottoms/24?ref=solene",
+    "partnerName": "Nordstrom",
+    "description": "Full-length tailored trousers with crisp front pleats.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "trousers",
+      "work",
+      "winter"
+    ],
+    "isNew": true,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 34,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-25",
+    "title": "Sienna Crossbody Bag",
+    "price": 215,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/prod-w-bag-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/25?ref=solene",
+    "partnerName": "Polène",
+    "description": "Compact pebbled calfskin crossbody with adjustable strap.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "leather",
+      "crossbody",
+      "everyday"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 35,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-26",
+    "title": "Structured Work Tote",
+    "price": 285,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/prod-w-bag-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/26?ref=solene",
+    "partnerName": "Nordstrom",
+    "description": "Spacious Italian leather tote designed to fit a 15-inch laptop.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "tote",
+      "work",
+      "leather"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 36,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-27",
+    "title": "Mini Bucket Bag",
+    "price": 195,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/u-bag-1.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/27?ref=solene",
+    "partnerName": "Sézane",
+    "description": "Softly gathered suede and leather bucket bag with drawstring.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "bucket",
+      "suede",
+      "casual"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 37,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-28",
+    "title": "Espresso Shoulder Bag",
+    "price": 230,
+    "originalPrice": 276,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/u-bag-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/28?ref=solene",
+    "partnerName": "COS",
+    "description": "Minimalist crescent shoulder bag in smooth espresso leather.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "shoulder",
+      "leather",
+      "minimalist"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 38,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-29",
+    "title": "Champagne Evening Clutch",
+    "price": 165,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/u-bag-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/29?ref=solene",
+    "partnerName": "Net-a-Porter",
+    "description": "Refined satin-lined clutch with concealed magnetic frame.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "clutch",
+      "evening",
+      "party"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 39,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-30",
+    "title": "Men's Leather Weekender",
+    "price": 390,
+    "audience": "men",
+    "category": "bags",
+    "image": "/images/prod-men-bag.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/30?ref=solene",
+    "partnerName": "MR PORTER",
+    "description": "Full-grain vegetable-tanned travel duffle with brass feet.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "men",
+      "travel",
+      "leather"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 40,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-31",
+    "title": "Sand Suede Hobo Bag",
+    "price": 255,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/u-bag-4.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/31?ref=solene",
+    "partnerName": "Vince",
+    "description": "Slouchy Italian suede hobo bag in warm sand.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "suede",
+      "hobo",
+      "everyday"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 41,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-32",
+    "title": "Cognac Saddle Bag",
+    "price": 225,
+    "originalPrice": 270,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/u-acc-4.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/32?ref=solene",
+    "partnerName": "Polène",
+    "description": "Equestrian-inspired saddle bag with contrast stitching.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "saddle",
+      "leather",
+      "classic"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 42,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-bags-33",
+    "title": "Noir Quilted Pouch",
+    "price": 145,
+    "audience": "women",
+    "category": "bags",
+    "image": "/images/prod-w-acc-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/bags/33?ref=solene",
+    "partnerName": "COS",
+    "description": "Lightweight padded leather pouch for evening or travel.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "pouch",
+      "minimalist",
+      "evening"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 43,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-34",
+    "title": "Suede Block-Heel Pumps",
+    "price": 210,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/prod-w-heels-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/34?ref=solene",
+    "partnerName": "Sézane",
+    "description": "Almond-toe caramel suede pumps with cushioned footbed.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "pumps",
+      "heels",
+      "office"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 44,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-35",
+    "title": "Nappa Leather Loafers",
+    "price": 225,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/u-shoe-1.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/35?ref=solene",
+    "partnerName": "Massimo Dutti",
+    "description": "Hand-stitched penny loafers in supple espresso calfskin.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "loafers",
+      "flats",
+      "work"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 10,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-36",
+    "title": "Chelsea Winter Boots",
+    "price": 285,
+    "originalPrice": 342,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/u-shoe-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/36?ref=solene",
+    "partnerName": "COS",
+    "description": "Weatherproof lug-sole Chelsea boots in grained leather.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "boots",
+      "warm"
+    ],
+    "isNew": true,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 11,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-37",
+    "title": "Champagne Slingback Heels",
+    "price": 185,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/u-shoe-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/37?ref=solene",
+    "partnerName": "Net-a-Porter",
+    "description": "Pointed-toe satin slingbacks with low sculptural heel.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "spring"
+    ],
+    "tags": [
+      "heels",
+      "evening",
+      "wedding"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 12,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-38",
+    "title": "Men's Suede Desert Boots",
+    "price": 240,
+    "audience": "men",
+    "category": "shoes",
+    "image": "/images/u-shoe-4.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/38?ref=solene",
+    "partnerName": "MR PORTER",
+    "description": "Classic Goodyear-welted desert boots in warm tobacco suede.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "autumn"
+    ],
+    "tags": [
+      "men",
+      "boots",
+      "suede"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 13,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-39",
+    "title": "Minimalist Leather Slides",
+    "price": 135,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/u-acc-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/39?ref=solene",
+    "partnerName": "Vince",
+    "description": "Crisp tan leather flat slides for warm-weather dressing.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "summer"
+    ],
+    "tags": [
+      "sandals",
+      "summer",
+      "casual"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 14,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-40",
+    "title": "Ankle-Tie Kitten Heels",
+    "price": 175,
+    "originalPrice": 210,
+    "audience": "women",
+    "category": "shoes",
+    "image": "/images/prod-kids-dungaree.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/40?ref=solene",
+    "partnerName": "Reformation",
+    "description": "Delicate leather kitten-heel sandals with wrap ties.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "36",
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "season": [
+      "spring"
+    ],
+    "tags": [
+      "heels",
+      "sandals",
+      "dinner"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 15,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-shoes-41",
+    "title": "Kids Leather Chelsea Boots",
+    "price": 92,
+    "audience": "kids",
+    "category": "shoes",
+    "image": "/images/prod-kids-festive.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/shoes/41?ref=solene",
+    "partnerName": "Bonpoint",
+    "description": "Easy side-zip leather ankle boots for kids.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "kids",
+      "boots",
+      "winter"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 16,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-42",
+    "title": "18k Gold Collar Necklace",
+    "price": 145,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/prod-w-acc-2.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/42?ref=solene",
+    "partnerName": "Mejuri",
+    "description": "Articulated herringbone chain in 18k gold vermeil.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "jewelry",
+      "necklace",
+      "gold"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 17,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-43",
+    "title": "Cashmere Fringe Scarf",
+    "price": 125,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/u-acc-1.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/43?ref=solene",
+    "partnerName": "Jenni Kayne",
+    "description": "Oversized brushed cashmere winter scarf in oatmeal.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "scarf",
+      "cashmere",
+      "warm"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 18,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-44",
+    "title": "Tortoiseshell Acetate Sunglasses",
+    "price": 155,
+    "originalPrice": 186,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/u-acc-3.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/44?ref=solene",
+    "partnerName": "COS",
+    "description": "Hand-finished Italian acetate frames with UV400 lenses.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "summer"
+    ],
+    "tags": [
+      "sunglasses",
+      "summer",
+      "accessories"
+    ],
+    "isNew": false,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 19,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-45",
+    "title": "Italian Leather Belt",
+    "price": 95,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/prod-kids-scarf.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/45?ref=solene",
+    "partnerName": "Massimo Dutti",
+    "description": "Reversible cognac and black calfskin belt with brass buckle.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "belt",
+      "leather",
+      "classic"
+    ],
+    "isNew": true,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 20,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-46",
+    "title": "Silk Twill Neck Scarf",
+    "price": 85,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/u-bot-7.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/46?ref=solene",
+    "partnerName": "Sézane",
+    "description": "Printed 100% silk square scarf for neck or handbag.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "spring"
+    ],
+    "tags": [
+      "silk",
+      "scarf",
+      "accessories"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 21,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-47",
+    "title": "Sculptural Gold Cuff",
+    "price": 115,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/u-bot-8.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/47?ref=solene",
+    "partnerName": "Mejuri",
+    "description": "Open-back hammered gold vermeil wrist cuff.",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#8F4E2E"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D9C7B4"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "jewelry",
+      "bracelet",
+      "gold"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 22,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-48",
+    "title": "Merino Knit Beanie",
+    "price": 68,
+    "originalPrice": 82,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/u-bot-9.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/48?ref=solene",
+    "partnerName": "COS",
+    "description": "Ribbed merino wool winter beanie in warm cream.",
+    "colors": [
+      {
+        "name": "Champagne",
+        "hex": "#D5C3B0"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#2A211D"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "winter",
+      "hat",
+      "wool",
+      "warm"
+    ],
+    "isNew": true,
+    "isSale": true,
+    "isBestSeller": false,
+    "clicks": 23,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-49",
+    "title": "Pearl Drop Earrings",
+    "price": 110,
+    "audience": "women",
+    "category": "accessories",
+    "image": "/images/u-top-4.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/49?ref=solene",
+    "partnerName": "Mejuri",
+    "description": "Freshwater baroque pearl drops on 18k gold hoops.",
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#93452B"
+      },
+      {
+        "name": "Ivory",
+        "hex": "#EFE9E0"
+      },
+      {
+        "name": "Noir",
+        "hex": "#1E1B18"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "tags": [
+      "jewelry",
+      "earrings",
+      "pearl"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 24,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "prod-accessories-50",
+    "title": "Kids Wool Knit Scarf",
+    "price": 45,
+    "audience": "kids",
+    "category": "accessories",
+    "image": "/images/u-top-5.jpg",
+    "affiliateUrl": "https://www.solene-partners.com/accessories/50?ref=solene",
+    "partnerName": "Zara Kids",
+    "description": "Soft non-itch merino blend scarf for children.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#B4845B"
+      },
+      {
+        "name": "Oatmeal",
+        "hex": "#E2D5C5"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "season": [
+      "winter"
+    ],
+    "tags": [
+      "kids",
+      "winter",
+      "scarf",
+      "warm"
+    ],
+    "isNew": false,
+    "isSale": false,
+    "isBestSeller": false,
+    "clicks": 25,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  }
+]
