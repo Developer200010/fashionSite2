@@ -24,6 +24,11 @@ export function PersistentMobileNav() {
   }, []);
 
   useEffect(() => {
+    setCartOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     syncCart();
     window.addEventListener("storage", syncCart);
     window.addEventListener("solene-cart-updated", syncCart);
@@ -93,11 +98,17 @@ export function PersistentMobileNav() {
     <>
       <MobileBottomNav
         bagCount={bagCount}
+        onNavigate={() => {
+          setCartOpen(false);
+          setSearchOpen(false);
+        }}
         onOpenSearch={() => {
+          setCartOpen(false);
           ensureProductsLoaded();
           setSearchOpen(true);
         }}
         onOpenCart={() => {
+          setSearchOpen(false);
           syncCart();
           setCartOpen(true);
         }}

@@ -10,10 +10,12 @@ import {
   Heart,
   Sparkles,
   Camera,
+  ChevronDown,
 } from "lucide-react";
 import type { CartItem, Product } from "@/lib/types";
 import { CartDrawer } from "./CartDrawer";
 import { SearchDrawer } from "./SearchDrawer";
+import { ProductCard } from "./ProductCard";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -34,6 +36,7 @@ export function ProductDetailView({
     initialProduct.sizes[0] || "One Size"
   );
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<string | null>("description");
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -151,14 +154,14 @@ export function ProductDetailView({
   const isSaved = wishlist.includes(product.id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F6] text-[#231D1A] pb-16 lg:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#0D0D0D] text-white pb-16 lg:pb-0">
       {/* Single-line Header */}
-      <header className="sticky top-0 z-30 bg-[#FBF9F6] border-b border-[#EDE6DF]">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 h-16 flex items-center justify-between gap-4 whitespace-nowrap">
-          <div className="flex items-center gap-4">
+      <header className="sticky top-0 z-30 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[#222222] font-poppins">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 h-16 flex items-center justify-center lg:justify-between gap-4 whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-4">
             <Link
               href={`/category/${product.category}`}
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#5C5049] hover:text-[#93452B] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{product.category}</span>
@@ -167,30 +170,31 @@ export function ProductDetailView({
 
           <Link
             href="/"
-            className="text-xl font-semibold tracking-[0.18em] text-[#231D1A]"
+            className="flex items-center gap-2 text-lg font-semibold tracking-[0.16em] text-white uppercase"
           >
-            SOLÈNE
+            <span className="text-[#C89F5D]">✦</span>
+            <span>SOLÈNE <span className="font-normal text-[#C89F5D]">LUXE</span></span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-1.5 border border-[#DDD3C9] bg-white px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#231D1A] hover:border-[#93452B] transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-white hover:border-[#C89F5D] transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#93452B]" />
-              <span className="hidden sm:inline">Search</span>
-              <Camera className="w-3.5 h-3.5 text-[#6E625B]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#C89F5D]" />
+              <span>Search</span>
+              <Camera className="w-3.5 h-3.5 text-[#A3A3A3]" />
             </button>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative text-[#231D1A] hover:text-[#93452B]"
+              className="relative text-white hover:text-[#C89F5D]"
               aria-label="Open bag"
             >
-              <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
-              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#93452B] text-[9px] font-medium text-white">
+              <ShoppingBag className="w-5 h-5 stroke-[1.6]" />
+              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#C89F5D] text-[9px] font-bold text-[#0D0D0D]">
                 {totalBagCount}
               </span>
             </button>
@@ -199,160 +203,172 @@ export function ProductDetailView({
       </header>
 
       {/* Breadcrumb */}
-      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pt-6">
-        <nav className="text-xs text-[#6E625B] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#93452B]">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 pt-6">
+        <nav className="text-xs text-[#A3A3A3] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#C89F5D]">
             Home
           </Link>
           <span>/</span>
           <Link
             href={`/category/${product.category}`}
-            className="capitalize hover:text-[#93452B]"
+            className="capitalize hover:text-[#C89F5D]"
           >
             {product.category}
           </Link>
           <span>/</span>
-          <span className="text-[#231D1A] font-medium truncate">
+          <span className="text-white font-medium truncate">
             {product.title}
           </span>
         </nav>
       </div>
 
-      {/* Product Details Card */}
-      <main className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 bg-white border border-[#E7DFD7] overflow-hidden">
-          {/* Edge-to-Edge High-Contrast Product Image */}
-          <div className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden">
-            <img
-              src={product.image}
-              alt={product.title}
-              className="h-full w-full object-cover contrast-[1.06]"
-            />
-            {product.isNew && (
-              <span className="absolute left-4 top-4 bg-[#93452B] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white">
-                NEW
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => toggleWishlist(product.id)}
-              aria-label="Save to wishlist"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#231D1A] hover:text-[#93452B] shadow-sm"
-            >
-              <Heart
-                className={`w-4 h-4 ${
-                  isSaved ? "fill-[#93452B] text-[#93452B]" : ""
-                }`}
-              />
-            </button>
+      {/* H&M-Style Split Product Stage: Scrollable 3-Image Gallery (Left) + Sticky Details & Accordion (Right) */}
+      <main className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 py-6 lg:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column: 3-Image Vertical Scroll Gallery (Horizontal Swipe on Mobile) */}
+          <div className="lg:col-span-7">
+            <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none">
+              {[
+                {
+                  key: "full",
+                  label: "01 · Full Silhouette",
+                  imgClass: "object-cover object-top scale-100",
+                },
+                {
+                  key: "angle-upper",
+                  label: "02 · Upper Detail",
+                  imgClass:
+                    "object-cover object-top origin-[28%_18%] scale-[1.8]",
+                },
+                {
+                  key: "angle-lower",
+                  label: "03 · Craft & Texture",
+                  imgClass:
+                    "object-cover object-bottom origin-[75%_78%] scale-[2.1]",
+                },
+              ].map((view, idx) => (
+                <div
+                  key={view.key}
+                  className="relative w-[86%] sm:w-[70%] lg:w-full shrink-0 snap-center aspect-[3/4] bg-[#161616] overflow-hidden border border-[#222222]"
+                >
+                  <img
+                    src={product.image}
+                    alt={`${product.title} — ${view.label}`}
+                    className={`h-full w-full contrast-[1.05] transition-transform duration-500 ${view.imgClass}`}
+                  />
+                  {idx === 0 && product.isNew && (
+                    <span className="absolute left-4 top-4 bg-[#C89F5D] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0D0D0D]">
+                      NEW
+                    </span>
+                  )}
+                  {idx === 0 && (
+                    <button
+                      type="button"
+                      onClick={() => toggleWishlist(product.id)}
+                      aria-label="Save to wishlist"
+                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#0D0D0D]/80 text-white hover:text-[#C89F5D] shadow-sm transition-colors cursor-pointer"
+                    >
+                      <Heart
+                        className={`w-4 h-4 ${
+                          isSaved ? "fill-[#C89F5D] text-[#C89F5D]" : ""
+                        }`}
+                      />
+                    </button>
+                  )}
+                  <span className="absolute bottom-3 left-3 bg-[#0A0A0A]/75 backdrop-blur-sm px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#CCCCCC]">
+                    {view.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Product Details */}
-          <div className="flex flex-col justify-between p-6 sm:p-10">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#93452B]">
-                  Partner Boutique · {product.partnerName}
-                </p>
-                <span className="text-[11px] uppercase tracking-wider bg-[#F4EFEA] px-2.5 py-0.5 text-[#5C5049]">
-                  {product.audience}
-                </span>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl font-semibold text-[#231D1A] leading-tight">
-                {product.title}
-              </h1>
-
-              <div className="mt-3 flex items-baseline gap-3">
-                <span className="text-2xl font-semibold text-[#231D1A]">
-                  ${product.price.toFixed(2)}
-                </span>
-                {product.originalPrice && product.originalPrice > product.price && (
-                  <span className="text-base text-[#8B7E74] line-through">
-                    ${product.originalPrice.toFixed(2)}
-                  </span>
-                )}
-              </div>
-
-              <p className="mt-5 text-sm leading-relaxed text-[#4E443E]">
-                {product.description}
+          {/* Right Column: Sticky Product Details + Accordions */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start bg-[#141414] border border-[#242424] p-6 sm:p-8">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#C89F5D]">
+                Partner Boutique · {product.partnerName}
               </p>
-
-              {/* Color Swatches */}
-              {product.colors.length > 0 && (
-                <div className="mt-6">
-                  <span className="block text-xs uppercase tracking-[0.14em] text-[#6E625B] mb-2.5">
-                    Color: <strong className="text-[#231D1A]">{selectedColor}</strong>
-                  </span>
-                  <div className="flex items-center gap-3">
-                    {product.colors.map((c) => {
-                      const active = c.name === selectedColor;
-                      return (
-                        <button
-                          key={c.name}
-                          type="button"
-                          title={c.name}
-                          onClick={() => setSelectedColor(c.name)}
-                          className={`h-7 w-7 rounded-full border transition-all ${
-                            active
-                              ? "ring-2 ring-[#93452B] ring-offset-2 ring-offset-white border-transparent"
-                              : "border-[#D6C9BE]"
-                          }`}
-                          style={{ backgroundColor: c.hex }}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Sizes */}
-              {product.sizes.length > 0 && (
-                <div className="mt-6">
-                  <span className="block text-xs uppercase tracking-[0.14em] text-[#6E625B] mb-2.5">
-                    Size: <strong className="text-[#231D1A]">{selectedSize}</strong>
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {product.sizes.map((size) => {
-                      const active = size === selectedSize;
-                      return (
-                        <button
-                          key={size}
-                          type="button"
-                          onClick={() => setSelectedSize(size)}
-                          className={`px-4 py-2 text-xs font-medium border transition-colors ${
-                            active
-                              ? "border-[#231D1A] bg-[#231D1A] text-white"
-                              : "border-[#DDD3C9] bg-white text-[#231D1A] hover:border-[#93452B]"
-                          }`}
-                        >
-                          {size}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Season & Tags */}
-              <div className="mt-6 pt-5 border-t border-[#EDE6DF] flex flex-wrap gap-2">
-                {product.season.map((s) => (
-                  <span
-                    key={s}
-                    className="bg-[#F4EFEA] px-2.5 py-1 text-[11px] uppercase tracking-wider text-[#5C5049]"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
+              <span className="text-[11px] uppercase tracking-wider bg-[#222222] px-2.5 py-0.5 text-[#CCCCCC]">
+                {product.audience}
+              </span>
             </div>
 
-            {/* Actions */}
-            <div className="mt-8 space-y-3">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-white leading-tight">
+              {product.title}
+            </h1>
+
+            <div className="mt-3 flex items-baseline gap-3">
+              <span className="text-2xl font-semibold text-white">
+                ${product.price.toFixed(2)}
+              </span>
+              {product.originalPrice && product.originalPrice > product.price && (
+                <span className="text-base text-[#7A7A7A] line-through">
+                  ${product.originalPrice.toFixed(2)}
+                </span>
+              )}
+            </div>
+
+            {product.colors.length > 0 && (
+              <div className="mt-6">
+                <span className="block text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-2.5">
+                  Color: <strong className="text-white">{selectedColor}</strong>
+                </span>
+                <div className="flex items-center gap-3">
+                  {product.colors.map((c) => {
+                    const active = c.name === selectedColor;
+                    return (
+                      <button
+                        key={c.name}
+                        type="button"
+                        title={c.name}
+                        onClick={() => setSelectedColor(c.name)}
+                        className={`h-7 w-7 rounded-full border transition-all cursor-pointer ${
+                          active
+                            ? "ring-2 ring-[#C89F5D] ring-offset-2 ring-offset-[#141414] border-transparent"
+                            : "border-[#3A3A3A]"
+                        }`}
+                        style={{ backgroundColor: c.hex }}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {product.sizes.length > 0 && (
+              <div className="mt-6">
+                <span className="block text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-2.5">
+                  Size: <strong className="text-white">{selectedSize}</strong>
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {product.sizes.map((size) => {
+                    const active = size === selectedSize;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`px-4 py-2 text-xs font-medium border transition-colors cursor-pointer ${
+                          active
+                            ? "border-[#C89F5D] bg-[#C89F5D] text-[#0D0D0D] font-semibold"
+                            : "border-[#2E2E2E] bg-[#1A1A1A] text-white hover:border-[#C89F5D]"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Primary CTAs */}
+            <div className="mt-7 space-y-3">
               <button
                 type="button"
                 onClick={() => handleTrackAffiliateClick(product)}
-                className="flex w-full items-center justify-center gap-2 bg-[#93452B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#7A3721] transition-colors"
+                className="flex w-full items-center justify-center gap-2 bg-[#C89F5D] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0D0D0D] hover:bg-[#D9B477] transition-colors cursor-pointer"
               >
                 <span>Buy at {product.partnerName}</span>
                 <ExternalLink className="w-4 h-4" />
@@ -361,7 +377,7 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={handleMainAdd}
-                className="flex w-full items-center justify-center gap-2 border border-[#231D1A] bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#231D1A] hover:bg-[#231D1A] hover:text-white transition-colors"
+                className="flex w-full items-center justify-center gap-2 border border-[#3A3A3A] bg-[#1A1A1A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors cursor-pointer"
               >
                 {addedFeedback ? (
                   <>
@@ -376,9 +392,85 @@ export function ProductDetailView({
                 )}
               </button>
 
-              <p className="text-[11px] text-center text-[#7D7067]">
+              <p className="text-[11px] text-center text-[#8E8E8E]">
                 Affiliate link · Checkout is completed directly on {product.partnerName}.
               </p>
+            </div>
+
+            {/* H&M-Style Product Accordions */}
+            <div className="mt-7 border-t border-[#262626] divide-y divide-[#262626]">
+              {[
+                {
+                  id: "description",
+                  title: "Description & Fit",
+                  content: (
+                    <div className="space-y-3">
+                      <p className="text-sm leading-relaxed text-[#CCCCCC]">
+                        {product.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {product.season.map((s) => (
+                          <span
+                            key={s}
+                            className="bg-[#222222] px-2.5 py-1 text-[11px] uppercase tracking-wider text-[#CCCCCC]"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ),
+                },
+                {
+                  id: "materials",
+                  title: "Materials & Care",
+                  content: (
+                    <p className="text-sm leading-relaxed text-[#CCCCCC]">
+                      Crafted for longevity using premium partner atelier materials. Follow the garment care label on {product.partnerName} for dry-clean or gentle cold wash instructions.
+                    </p>
+                  ),
+                },
+                {
+                  id: "sizing",
+                  title: "Size & Measurements",
+                  content: (
+                    <p className="text-sm leading-relaxed text-[#CCCCCC]">
+                      Available in {product.sizes.join(", ")}. True-to-size editorial fit tailored for {product.audience} styling.
+                    </p>
+                  ),
+                },
+                {
+                  id: "delivery",
+                  title: "Delivery & Partner Checkout",
+                  content: (
+                    <p className="text-sm leading-relaxed text-[#CCCCCC]">
+                      Selecting &ldquo;Buy at {product.partnerName}&rdquo; opens the official partner boutique product page for secure checkout, shipping, and returns.
+                    </p>
+                  ),
+                },
+              ].map((section) => {
+                const isOpen = openAccordion === section.id;
+                return (
+                  <div key={section.id}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenAccordion(isOpen ? null : section.id)
+                      }
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-white hover:text-[#C89F5D] transition-colors cursor-pointer"
+                    >
+                      <span>{section.title}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#C89F5D] transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && <div className="pb-4">{section.content}</div>}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -386,80 +478,30 @@ export function ProductDetailView({
         {/* Similar Products Section */}
         <section className="mt-16">
           <div className="text-center mb-9">
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-[0.08em] uppercase text-[#231D1A]">
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-[0.08em] uppercase text-white">
               SIMILAR PRODUCTS
             </h2>
             <div className="mt-2.5 flex items-center justify-center gap-2">
-              <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#93452B]" />
-              <span className="h-[1px] w-16 bg-[#DDD3C9]" />
+              <span className="h-[1px] w-16 bg-[#2C2C2C]" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#C89F5D]" />
+              <span className="h-[1px] w-16 bg-[#2C2C2C]" />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-            {similarProducts.map((sim) => {
-              const simSaved = wishlist.includes(sim.id);
-              return (
-                <div
-                  key={sim.id}
-                  className="group flex flex-col bg-white border border-[#EDE6DF] overflow-hidden transition-shadow duration-200 hover:shadow-md"
-                >
-                  <Link
-                    href={`/product/${sim.id}`}
-                    className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
-                  >
-                    <img
-                      src={sim.image}
-                      alt={sim.title}
-                      className="h-full w-full object-cover contrast-[1.05] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    />
-                    {sim.isNew && (
-                      <span className="absolute left-2 top-2 bg-[#93452B] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white">
-                        NEW
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      aria-label="Toggle wishlist"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleWishlist(sim.id);
-                      }}
-                      className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#4E443E] hover:text-[#93452B]"
-                    >
-                      <Heart
-                        className={`w-3.5 h-3.5 ${
-                          simSaved ? "fill-[#93452B] text-[#93452B]" : ""
-                        }`}
-                      />
-                    </button>
-                  </Link>
-
-                  <div className="p-3 text-center">
-                    <Link
-                      href={`/product/${sim.id}`}
-                      className="block text-sm font-bold text-[#231D1A] truncate hover:text-[#93452B]"
-                    >
-                      {sim.title}
-                    </Link>
-                    <p className="mt-0.5 text-xs font-semibold text-[#231D1A]">
-                      ${sim.price.toFixed(2)}
-                    </p>
-                    <div className="mt-2 flex items-center justify-center gap-1.5">
-                      {sim.colors.slice(0, 4).map((swatch) => (
-                        <span
-                          key={swatch.name}
-                          title={swatch.name}
-                          className="h-3 w-3 rounded-full border border-[#D8CEC4]"
-                          style={{ backgroundColor: swatch.hex }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-[1px] bg-[#242424] border border-[#242424]">
+            {similarProducts.map((sim) => (
+              <ProductCard
+                key={sim.id}
+                product={sim}
+                isSaved={wishlist.includes(sim.id)}
+                onToggleWishlist={toggleWishlist}
+                onQuickAdd={(p, color, size) => {
+                  handleAddToCart(p, color, size);
+                  setCartOpen(true);
+                }}
+                onTrackAffiliate={handleTrackAffiliateClick}
+              />
+            ))}
           </div>
         </section>
       </main>

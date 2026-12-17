@@ -162,77 +162,77 @@ export function SearchDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 pt-12 md:pt-20 px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 pt-8 sm:pt-12 md:pt-20 pb-20 lg:pb-0 px-3 sm:px-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl bg-[#FBF9F6] border border-[#E7DFD7] shadow-2xl overflow-hidden max-h-[85vh] flex flex-col"
+        className="w-full max-w-4xl bg-[#121212] border border-[#2A2A2A] shadow-2xl overflow-hidden max-h-[calc(100vh-96px)] md:max-h-[85vh] flex flex-col text-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Mode Tabs */}
-        <div className="flex items-center justify-between border-b border-[#E7DFD7] px-6 py-4 bg-[#F4EFEA]">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2 border-b border-[#262626] px-3 sm:px-6 py-3.5 sm:py-4 bg-[#0A0A0A]">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
             <button
               type="button"
               onClick={() => setMode("text")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors ${
                 mode === "text"
-                  ? "bg-[#231D1A] text-white"
-                  : "bg-white text-[#5C5049] border border-[#DDD3C9] hover:border-[#93452B]"
+                  ? "bg-white text-[#0D0D0D]"
+                  : "bg-[#1A1A1A] text-[#CCCCCC] border border-[#2E2E2E] hover:border-[#C89F5D]"
               }`}
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5 shrink-0" />
               <span>Search</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMode("ai")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors ${
                 mode === "ai"
-                  ? "bg-[#93452B] text-white"
-                  : "bg-white text-[#5C5049] border border-[#DDD3C9] hover:border-[#93452B]"
+                  ? "bg-[#C89F5D] text-[#0D0D0D]"
+                  : "bg-[#1A1A1A] text-[#CCCCCC] border border-[#2E2E2E] hover:border-[#C89F5D]"
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Stylist</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>AI Style</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMode("image")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors ${
                 mode === "image"
-                  ? "bg-[#231D1A] text-white"
-                  : "bg-white text-[#5C5049] border border-[#DDD3C9] hover:border-[#93452B]"
+                  ? "bg-white text-[#0D0D0D]"
+                  : "bg-[#1A1A1A] text-[#CCCCCC] border border-[#2E2E2E] hover:border-[#C89F5D]"
               }`}
             >
-              <Camera className="w-3.5 h-3.5" />
-              <span>Visual Search</span>
+              <Camera className="w-3.5 h-3.5 shrink-0" />
+              <span>Visual</span>
             </button>
           </div>
 
           <button
             onClick={onClose}
             aria-label="Close search"
-            className="text-[#6E625B] hover:text-[#231D1A] transition-colors"
+            className="text-[#A3A3A3] hover:text-white transition-colors shrink-0 p-1"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Search Input Area */}
-        <div className="p-6 border-b border-[#EDE6DF]">
+        <div className="p-6 border-b border-[#242424]">
           {mode === "text" && (
             <div className="relative">
-              <Search className="w-4 h-4 text-[#8B7E74] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8E8E8E] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={textQuery}
                 onChange={(e) => setTextQuery(e.target.value)}
                 placeholder="Search dresses, wool coats, leather bags, partner stores..."
                 autoFocus
-                className="w-full border border-[#D8CEC4] bg-white pl-10 pr-4 py-3 text-sm text-[#231D1A] placeholder:text-[#9A8E85] focus:border-[#93452B] focus:outline-none"
+                className="w-full border border-[#2E2E2E] bg-[#1A1A1A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-[#7A7A7A] focus:border-[#C89F5D] focus:outline-none"
               />
             </div>
           )}
@@ -247,26 +247,26 @@ export function SearchDrawer({
                 className="flex gap-2"
               >
                 <div className="relative flex-1">
-                  <Sparkles className="w-4 h-4 text-[#93452B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Sparkles className="w-4 h-4 text-[#C89F5D] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={aiQuery}
                     onChange={(e) => setAiQuery(e.target.value)}
                     placeholder="Ask our stylist: e.g. 'I want a cloth for winter' or 'dinner outfit under $220'"
                     autoFocus
-                    className="w-full border border-[#D8CEC4] bg-white pl-10 pr-4 py-3 text-sm text-[#231D1A] placeholder:text-[#9A8E85] focus:border-[#93452B] focus:outline-none"
+                    className="w-full border border-[#2E2E2E] bg-[#1A1A1A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-[#7A7A7A] focus:border-[#C89F5D] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={aiLoading}
-                  className="bg-[#93452B] px-5 py-3 text-xs uppercase tracking-[0.16em] text-white hover:bg-[#7A3721] transition-colors disabled:opacity-60"
+                  className="bg-[#C89F5D] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0D0D0D] hover:bg-[#D9B477] transition-colors disabled:opacity-60"
                 >
                   {aiLoading ? "Styling..." : "Ask AI"}
                 </button>
               </form>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-[11px] uppercase tracking-[0.12em] text-[#8B7E74]">
+                <span className="text-[11px] uppercase tracking-[0.12em] text-[#8E8E8E]">
                   Try:
                 </span>
                 {AI_EXAMPLES.map((example) => (
@@ -274,7 +274,7 @@ export function SearchDrawer({
                     key={example}
                     type="button"
                     onClick={() => runAiSearch(example)}
-                    className="border border-[#E2D8CE] bg-[#F4EFEA] px-2.5 py-1 text-xs text-[#5C5049] hover:border-[#93452B] hover:text-[#93452B] transition-colors"
+                    className="border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-1 text-xs text-[#CCCCCC] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors"
                   >
                     {example}
                   </button>
@@ -298,28 +298,28 @@ export function SearchDrawer({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex flex-1 w-full items-center justify-center gap-3 border border-dashed border-[#C7B9AC] bg-white px-6 py-5 text-sm text-[#5C5049] hover:border-[#93452B] hover:text-[#93452B] transition-colors"
+                className="flex flex-1 w-full items-center justify-center gap-3 border border-dashed border-[#383838] bg-[#1A1A1A] px-6 py-5 text-sm text-[#CCCCCC] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors"
               >
                 <Upload className="w-4 h-4" />
                 <span>Upload an outfit or garment photo to find visual matches</span>
               </button>
 
               {imagePreview && (
-                <div className="flex items-center gap-3 border border-[#E7DFD7] bg-white p-2">
+                <div className="flex items-center gap-3 border border-[#2E2E2E] bg-[#1A1A1A] p-2">
                   <img
                     src={imagePreview}
                     alt="Uploaded query"
                     className="h-14 w-12 object-cover"
                   />
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.12em] text-[#6E625B] mb-1">
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-[#A3A3A3] mb-1">
                       Detected Palette
                     </p>
                     <div className="flex gap-1.5">
                       {imageColors.map((hex, i) => (
                         <span
                           key={`${hex}-${i}`}
-                          className="h-4 w-4 rounded-full border border-[#D6C9BE]"
+                          className="h-4 w-4 rounded-full border border-[#3A3A3A]"
                           style={{ backgroundColor: hex }}
                           title={hex}
                         />
@@ -336,7 +336,7 @@ export function SearchDrawer({
         <div className="flex-1 overflow-y-auto p-6">
           {mode === "text" && (
             <>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#6E625B] mb-4">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3] mb-4">
                 {textQuery.trim()
                   ? `${textResults.length} matching pieces`
                   : "Popular Curations"}
@@ -347,7 +347,7 @@ export function SearchDrawer({
                     <Link
                       href={`/product/${p.id}`}
                       onClick={() => onClose()}
-                      className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
+                      className="relative aspect-[3/4] bg-[#1E1E1E] overflow-hidden block"
                     >
                       <img
                         src={p.image}
@@ -355,17 +355,17 @@ export function SearchDrawer({
                         className="h-full w-full object-cover contrast-[1.05] transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </Link>
-                    <h4 className="mt-2.5 text-sm font-bold text-[#231D1A] truncate">
+                    <h4 className="mt-2.5 text-sm font-bold text-white truncate">
                       {p.title}
                     </h4>
                     <div className="flex items-center justify-between mt-1">
-                      <span className="text-sm font-semibold text-[#231D1A]">
+                      <span className="text-sm font-semibold text-[#E5E5E5]">
                         ${p.price.toFixed(2)}
                       </span>
                       <button
                         type="button"
                         onClick={() => onTrackAffiliateClick(p)}
-                        className="text-xs font-semibold uppercase tracking-wider text-[#93452B] hover:underline inline-flex items-center gap-0.5"
+                        className="text-xs font-semibold uppercase tracking-wider text-[#C89F5D] hover:underline inline-flex items-center gap-0.5"
                       >
                         <span>{p.partnerName}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -375,7 +375,7 @@ export function SearchDrawer({
                 ))}
               </div>
               {textResults.length === 0 && (
-                <p className="text-sm text-[#6E625B] text-center py-8">
+                <p className="text-sm text-[#A3A3A3] text-center py-8">
                   No exact matches found. Try switching to AI Stylist for natural language matching.
                 </p>
               )}
@@ -385,14 +385,14 @@ export function SearchDrawer({
           {mode === "ai" && (
             <div>
               {aiLoading ? (
-                <div className="flex items-center justify-center py-12 text-[#93452B] gap-2 text-sm">
+                <div className="flex items-center justify-center py-12 text-[#C89F5D] gap-2 text-sm">
                   <Loader2 className="w-4 h-4 animate-spin" />
                   <span>Curating wardrobe recommendations...</span>
                 </div>
               ) : aiResult ? (
                 <>
-                  <div className="mb-5 border-l-2 border-[#93452B] bg-[#F4EFEA] px-4 py-3">
-                    <p className="text-sm font-semibold text-[#231D1A]">{aiResult.summary}</p>
+                  <div className="mb-5 border-l-2 border-[#C89F5D] bg-[#1A1A1A] px-4 py-3">
+                    <p className="text-sm font-semibold text-white">{aiResult.summary}</p>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     {aiResult.products.map((p) => (
@@ -400,7 +400,7 @@ export function SearchDrawer({
                         <Link
                           href={`/product/${p.id}`}
                           onClick={() => onClose()}
-                          className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
+                          className="relative aspect-[3/4] bg-[#1E1E1E] overflow-hidden block"
                         >
                           <img
                             src={p.image}
@@ -408,17 +408,17 @@ export function SearchDrawer({
                             className="h-full w-full object-cover contrast-[1.05] transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                         </Link>
-                        <h4 className="mt-2.5 text-sm font-bold text-[#231D1A] truncate">
+                        <h4 className="mt-2.5 text-sm font-bold text-white truncate">
                           {p.title}
                         </h4>
                         <div className="flex items-center justify-between mt-1">
-                          <span className="text-sm font-semibold text-[#231D1A]">
+                          <span className="text-sm font-semibold text-[#E5E5E5]">
                             ${p.price.toFixed(2)}
                           </span>
                           <button
                             type="button"
                             onClick={() => onTrackAffiliateClick(p)}
-                            className="text-xs font-semibold uppercase tracking-wider text-[#93452B] hover:underline inline-flex items-center gap-0.5"
+                            className="text-xs font-semibold uppercase tracking-wider text-[#C89F5D] hover:underline inline-flex items-center gap-0.5"
                           >
                             <span>Buy</span>
                             <ExternalLink className="w-3 h-3" />
@@ -429,7 +429,7 @@ export function SearchDrawer({
                   </div>
                 </>
               ) : (
-                <p className="text-sm text-[#6E625B] text-center py-8">
+                <p className="text-sm text-[#A3A3A3] text-center py-8">
                   Describe what you are dressing for — season, fabric, occasion, or budget — and we will curate matching affiliate pieces.
                 </p>
               )}
@@ -439,14 +439,14 @@ export function SearchDrawer({
           {mode === "image" && (
             <div>
               {imageLoading ? (
-                <div className="flex items-center justify-center py-12 text-[#93452B] gap-2 text-sm">
+                <div className="flex items-center justify-center py-12 text-[#C89F5D] gap-2 text-sm">
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Analyzing garment tones & silhouette...</span>
+                  <span>Analyzing garment tones &amp; silhouette...</span>
                 </div>
               ) : imageMatches.length > 0 ? (
                 <>
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#6E625B] mb-4">
-                    Closest Visual & Tone Matches
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3] mb-4">
+                    Closest Visual &amp; Tone Matches
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                     {imageMatches.map(({ product: p, similarity, matchedColor }) => (
@@ -454,30 +454,30 @@ export function SearchDrawer({
                         <Link
                           href={`/product/${p.id}`}
                           onClick={() => onClose()}
-                          className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
+                          className="relative aspect-[3/4] bg-[#1E1E1E] overflow-hidden block"
                         >
                           <img
                             src={p.image}
                             alt={p.title}
                             className="h-full w-full object-cover contrast-[1.05] transition-transform duration-300 group-hover:scale-[1.03]"
                           />
-                          <span className="absolute left-2 top-2 bg-[#231D1A]/85 px-2 py-0.5 text-[10px] tracking-wider text-white">
+                          <span className="absolute left-2 top-2 bg-[#0D0D0D]/85 px-2 py-0.5 text-[10px] tracking-wider text-[#C89F5D]">
                             {similarity}% Match
                           </span>
                         </Link>
-                        <h4 className="mt-2.5 text-sm font-bold text-[#231D1A] truncate">
+                        <h4 className="mt-2.5 text-sm font-bold text-white truncate">
                           {p.title}
                         </h4>
-                        <p className="text-sm font-semibold text-[#231D1A] mt-0.5">
+                        <p className="text-sm font-semibold text-[#E5E5E5] mt-0.5">
                           ${p.price.toFixed(2)} ·{" "}
-                          <span className="font-normal text-[#6E625B]">{matchedColor}</span>
+                          <span className="font-normal text-[#A3A3A3]">{matchedColor}</span>
                         </p>
                       </div>
                     ))}
                   </div>
                 </>
               ) : (
-                <p className="text-sm text-[#6E625B] text-center py-8">
+                <p className="text-sm text-[#A3A3A3] text-center py-8">
                   Upload any fashion photo above to find pieces in our curated catalog with matching color tones.
                 </p>
               )}

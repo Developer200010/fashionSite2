@@ -26,7 +26,7 @@ export default async function ProductDetailPage(props: {
         (b.audience === product.audience ? 1 : 0);
       return bScore - aScore;
     })
-    .slice(0, 4);
+    .slice(0, 3);
 
   return (
     <ProductDetailView

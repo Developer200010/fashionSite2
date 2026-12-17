@@ -7,94 +7,138 @@ import {
   User,
   Heart,
   ShoppingBag,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Mail,
-  ExternalLink,
   Sparkles,
   Camera,
 } from "lucide-react";
 import type { Product, CartItem, CategorySlug } from "@/lib/types";
-import { BotanicalSprig } from "./CategoryIcons";
 import { CartDrawer } from "./CartDrawer";
 import { SearchDrawer } from "./SearchDrawer";
+import { ProductCard } from "./ProductCard";
 
 interface StorefrontProps {
   initialProducts: Product[];
 }
 
 const ANNOUNCEMENTS = [
-  "FREE SHIPPING ON ORDERS OVER $150   |   EASY RETURNS   |   WORLDWIDE DELIVERY",
-  "CURATED PARTNER BOUTIQUES   |   AUTHENTICATED LUXURY   |   NEW WINTER EDIT",
-  "15% OFF YOUR FIRST PARTNER ORDER WITH CODE SOLENE15",
+  "COMPLIMENTARY EXPRESS SHIPPING ON ORDERS OVER $150",
+  "THE WINTER LUXE EDIT · CURATED FROM GLOBAL PARTNER BOUTIQUES",
+  "USE CODE SOLENE15 FOR 15% OFF YOUR FIRST PARTNER ORDER",
 ];
 
 const HERO_SLIDES = [
   {
     image: "/images/hero-editorial.jpg",
-    isLandscape: true,
-    eyebrow: "NEW COLLECTION",
-    titleTop: "Elegance",
-    titleItalic: "Redefined",
-    subtitle:
-      "Modern silhouettes. Luxurious fabrics. Designed for every unforgettable moment.",
-    cta: "SHOP THE COLLECTION",
-    badgeTop: "SPRING",
-    badgeMid: "SUMMER",
-    badgeYear: "'24",
-    filter: "all" as CategorySlug,
+    thumb: "/images/hero-editorial.jpg",
+    eyebrow: "AUTUMN—WINTER",
+    title: "Quiet Precision",
+    subtitle: "Architectural wool coats and sculpted silhouettes.",
+    cta: "Shop Tailoring",
+    ctaHref: "/category/tops",
+    align: "object-cover object-top",
+    thumbAlign: "object-cover object-top",
   },
   {
     image: "/images/hero-knit-hd.jpg",
-    isLandscape: true,
-    eyebrow: "WINTER CURATION",
-    titleTop: "Warmth",
-    titleItalic: "Tailored",
-    subtitle:
-      "Double-faced wool coats, ribbed cashmere, and artisanal leather boots from our partners.",
-    cta: "EXPLORE WINTER EDIT",
-    badgeTop: "AUTUMN",
-    badgeMid: "WINTER",
-    badgeYear: "'26",
-    filter: "new-in" as CategorySlug,
+    thumb: "/images/hero-knit-hd.jpg",
+    eyebrow: "EVENING EDIT",
+    title: "Fluid Form",
+    subtitle: "Liquid silk-satin cut for effortless movement.",
+    cta: "Explore Evening",
+    ctaHref: "/category/dresses",
+    align: "object-cover object-center",
+    thumbAlign: "object-cover object-center",
+  },
+  {
+    image: "/hero-img/pexels-cottonbro-7610408.jpg",
+    thumb: "/hero-img/pexels-cottonbro-7610408.jpg",
+    eyebrow: "MONOCHROME TAILORING",
+    title: "Sharp Contrast",
+    subtitle: "Crisp poplin, pinstripe suiting, and structured cuts.",
+    cta: "Shop Tailoring",
+    ctaHref: "/category/tops",
+    align: "object-cover object-center",
+    thumbAlign: "object-cover object-center",
+  },
+  {
+    image: "/hero-img/pexels-dhanno-21897118.jpg",
+    thumb: "/hero-img/pexels-dhanno-21897118.jpg",
+    eyebrow: "LEATHER GOODS",
+    title: "Iconic Carry",
+    subtitle: "Hand-finished calfskin bags and timeless hardware.",
+    cta: "View Bags",
+    ctaHref: "/category/bags",
+    align: "object-cover object-center",
+    thumbAlign: "object-cover object-center",
   },
   {
     image: "/images/hero-shop-hd.jpg",
-    isLandscape: true,
-    eyebrow: "WOMEN · MEN · KIDS",
-    titleTop: "Curated",
-    titleItalic: "Wardrobe",
-    subtitle:
-      "Handpicked essentials from global partner boutiques for the whole family.",
-    cta: "VIEW TOP PRODUCTS",
-    badgeTop: "CURATED",
-    badgeMid: "BOUTIQUE",
-    badgeYear: "'26",
-    filter: "all" as CategorySlug,
+    thumb: "/images/hero-shop-hd.jpg",
+    eyebrow: "OUTERWEAR",
+    title: "Elevated Layers",
+    subtitle: "Timeless camel trenches built for every city.",
+    cta: "Discover Coats",
+    ctaHref: "/products",
+    align: "object-cover object-top",
+    thumbAlign: "object-cover object-top",
+  },
+  {
+    image: "/hero-img/pexels-dhanno-21897313.jpg",
+    thumb: "/hero-img/pexels-dhanno-21897313.jpg",
+    eyebrow: "SEASONAL STATEMENT",
+    title: "Effortless Grace",
+    subtitle: "Flowing pleated dresses paired with signature carryalls.",
+    cta: "Shop Dresses",
+    ctaHref: "/category/dresses",
+    align: "object-cover object-center",
+    thumbAlign: "object-cover object-center",
   },
 ];
 
-const AUDIENCE_CARDS = [
+const DEPARTMENTS = [
   {
-    slug: "women",
+    number: "01",
+    slug: "women" as const,
     title: "Women",
-    subtitle: "Dresses, tailoring, bags & footwear",
-    image: "/images/promo-timeless.jpg",
+    tag: "Dresses, Tailoring & Leather Bags",
+    image: "/search/women.png",
+    alt: "Woman wearing navy wool coat, cream knitwear, and leather crossbody bag",
     href: "/shop/women",
+    pills: [
+      { label: "Tailoring", href: "/category/tops" },
+      { label: "Evening Dresses", href: "/category/dresses" },
+      { label: "Leather Bags", href: "/category/bags" },
+    ],
   },
   {
-    slug: "men",
+    number: "02",
+    slug: "men" as const,
     title: "Men",
-    subtitle: "Overcoats, shirts & modern classics",
-    image: "/images/audience-men.jpg",
+    tag: "Outerwear, Shirts & Footwear",
+    image: "/search/men.png",
+    alt: "Man wearing tailored navy overcoat, charcoal turtleneck, and leather weekender",
     href: "/shop/men",
+    pills: [
+      { label: "Wool Coats", href: "/category/tops" },
+      { label: "Linen Shirts", href: "/shop/men" },
+      { label: "Boots", href: "/category/shoes" },
+    ],
   },
   {
-    slug: "kids",
+    number: "03",
+    slug: "kids" as const,
     title: "Kids",
-    subtitle: "Soft knits, heritage jackets & essentials",
-    image: "/images/audience-kids.jpg",
+    tag: "Organic Knits & Heritage Coats",
+    image: "/search/kid.png",
+    alt: "Kids wearing heritage wool coats and organic knit sweaters",
     href: "/shop/kids",
+    pills: [
+      { label: "Organic Knits", href: "/shop/kids" },
+      { label: "Heritage Coats", href: "/category/tops" },
+      { label: "Sets", href: "/shop/kids" },
+    ],
   },
 ];
 
@@ -103,44 +147,31 @@ const CATEGORIES: {
   label: string;
   image: string;
 }[] = [
-  { id: "dresses", label: "DRESSES", image: "/images/prod-pleated-midi.jpg" },
-  { id: "tops", label: "TOPS", image: "/images/prod-silk-blouse.jpg" },
-  { id: "bottoms", label: "BOTTOMS", image: "/images/cat-bottoms.jpg" },
-  { id: "bags", label: "BAGS", image: "/images/prod-leather-bag.jpg" },
-  { id: "shoes", label: "SHOES", image: "/images/prod-strappy-heels.jpg" },
-  { id: "accessories", label: "ACCESSORIES", image: "/images/prod-gold-earrings.jpg" },
-  { id: "new-in", label: "NEW IN", image: "/images/prod-wool-coat.jpg" },
-  { id: "sale", label: "SALE", image: "/images/prod-cashmere-knit.jpg" },
+  { id: "dresses", label: "Dresses", image: "/images/prod-pleated-midi.jpg" },
+  { id: "tops", label: "Tops & Coats", image: "/images/prod-silk-blouse.jpg" },
+  { id: "bottoms", label: "Bottoms", image: "/images/cat-bottoms.jpg" },
+  { id: "bags", label: "Bags", image: "/images/prod-leather-bag.jpg" },
+  { id: "shoes", label: "Shoes", image: "/images/prod-strappy-heels.jpg" },
+  { id: "accessories", label: "Accessories", image: "/images/prod-gold-earrings.jpg" },
+  { id: "new-in", label: "New In", image: "/images/prod-wool-coat.jpg" },
+  { id: "sale", label: "Sale", image: "/images/prod-cashmere-knit.jpg" },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Solène is my go-to for elevated essentials. The quality, fit, and attention to detail are unmatched.",
-    name: "SARAH L.",
-    initials: "SL",
-  },
-  {
-    quote:
-      "Every piece feels so luxurious and timeless. I always receive compliments when I wear pieces from the edit.",
-    name: "EMILY R.",
-    initials: "ER",
-  },
-  {
-    quote:
-      "Beautiful designs and seamless partner checkout. Solène truly understands understated elegance.",
-    name: "JESSICA M.",
-    initials: "JM",
-  },
+const LUXE_PARTNERS = [
+  "REFORMATION",
+  "NET-A-PORTER",
+  "POLÈNE",
+  "MR PORTER",
+  "COS",
+  "SÉZANE",
+  "MASSIMO DUTTI",
+  "MEJURI",
 ];
 
 export function Storefront({ initialProducts }: StorefrontProps) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [heroIdx, setHeroIdx] = useState(0);
-  const [promoIdx, setPromoIdx] = useState(0);
-  const [activeCategory, setActiveCategory] = useState<CategorySlug>("all");
-  const [showAllProducts, setShowAllProducts] = useState(false);
 
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -151,16 +182,37 @@ export function Storefront({ initialProducts }: StorefrontProps) {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterDone, setNewsletterDone] = useState(false);
 
-  // 3-second hero & promo carousel timers
+  const [deptLayout, setDeptLayout] = useState<"accordion" | "lookbook">("lookbook");
+  const [activeDept, setActiveDept] = useState<"women" | "men" | "kids">("women");
+  const [heroPaused, setHeroPaused] = useState(false);
+
   useEffect(() => {
     const timer = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-      setPromoIdx((prev) => (prev + 1) % 3);
+      setAnnouncementIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length);
     }, 3000);
     return () => clearInterval(timer);
   }, []);
 
-  // Hydrate cart & wishlist from localStorage
+  useEffect(() => {
+    if (heroPaused) return;
+    const heroTimer = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(heroTimer);
+  }, [heroPaused, heroIdx]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") {
+        setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+      } else if (e.key === "ArrowLeft") {
+        setHeroIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem("solene_cart");
@@ -168,13 +220,14 @@ export function Storefront({ initialProducts }: StorefrontProps) {
       if (savedCart) setCart(JSON.parse(savedCart));
       if (savedWish) setWishlist(JSON.parse(savedWish));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, []);
 
   useEffect(() => {
     try {
       localStorage.setItem("solene_cart", JSON.stringify(cart));
+      window.dispatchEvent(new Event("solene-cart-updated"));
     } catch {
       // ignore
     }
@@ -261,139 +314,82 @@ export function Storefront({ initialProducts }: StorefrontProps) {
       .catch(() => {});
   };
 
-  const displayedProducts = useMemo(() => {
-    let list = products;
+  const newInProducts = useMemo(() => {
+    const tagged = products.filter((p) => p.isNew);
+    return (tagged.length >= 12 ? tagged : products).slice(0, 12);
+  }, [products]);
+
+  const bestSellers = useMemo(() => {
     if (wishlistOnly) {
-      list = list.filter((p) => wishlist.includes(p.id));
+      return products.filter((p) => wishlist.includes(p.id));
     }
-    if (activeCategory !== "all") {
-      if (activeCategory === "new-in") {
-        list = list.filter((p) => p.isNew);
-      } else if (activeCategory === "sale") {
-        list = list.filter(
-          (p) => p.isSale || (p.originalPrice && p.originalPrice > p.price)
-        );
-      } else {
-        list = list.filter((p) => p.category === activeCategory);
-      }
-      return list;
-    }
-    if (!showAllProducts && !wishlistOnly) {
-      const best = list.filter((p) => p.isBestSeller);
-      return best.length >= 4 ? best.slice(0, 4) : list.slice(0, 4);
-    }
-    return list;
-  }, [products, activeCategory, showAllProducts, wishlistOnly, wishlist]);
+    const best = products.filter((p) => p.isBestSeller);
+    return best.length >= 8 ? best.slice(0, 8) : products.slice(0, 8);
+  }, [products, wishlistOnly, wishlist]);
 
   const topProducts = useMemo(() => {
     return [...products]
       .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
-      .slice(0, 4);
+      .slice(0, 8);
   }, [products]);
-
-  const scrollToCatalog = (cat: CategorySlug) => {
-    setWishlistOnly(false);
-    setActiveCategory(cat);
-    const el = document.getElementById("catalog-section");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const totalBagCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const currentHero = HERO_SLIDES[heroIdx];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F6] text-[#231D1A] pb-16 lg:pb-0">
-      {/* 1. Top Announcement Bar */}
-      <div className="bg-[#93452B] text-white text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
-        <div className="mx-auto max-w-[1360px] flex items-center justify-between px-4 sm:px-8 h-9">
-          <button
-            type="button"
-            onClick={() =>
-              setAnnouncementIdx(
-                (prev) => (prev - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length
-              )
-            }
-            aria-label="Previous announcement"
-            className="p-1 opacity-80 hover:opacity-100 transition-opacity"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-          </button>
-          <p className="truncate text-center px-2">
-            + &nbsp; {ANNOUNCEMENTS[announcementIdx]} &nbsp; +
-          </p>
-          <button
-            type="button"
-            onClick={() =>
-              setAnnouncementIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length)
-            }
-            aria-label="Next announcement"
-            className="p-1 opacity-80 hover:opacity-100 transition-opacity"
-          >
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+    <div className="min-h-screen flex flex-col bg-[#0D0D0D] text-white pb-16 lg:pb-0">
+      {/* 1. Minimal Luxe Top Ticker */}
+      <div className="bg-[#141414] border-b border-[#222222] text-[#C89F5D] text-xs tracking-[0.2em] uppercase">
+        <div className="w-full flex items-center justify-center px-5 sm:px-10 h-8">
+          <p className="truncate">{ANNOUNCEMENTS[announcementIdx]}</p>
         </div>
       </div>
 
-      {/* 2. Main Header (Single Line; Mobile: Logo Centered Only) */}
-      <header className="sticky top-0 z-30 bg-[#FBF9F6] border-b border-[#EDE6DF]">
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 h-16 flex items-center justify-center lg:justify-between gap-4 whitespace-nowrap">
-          {/* Left Navigation (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-4 text-[11px] tracking-[0.12em] uppercase text-[#3D3530] shrink-0">
-            {[
-              { label: "NEW IN", href: "/category/new-in" },
-              { label: "SHOP", href: "/shop/women" },
-              { label: "DRESSES", href: "/category/dresses" },
-              { label: "CLOTHING", href: "/category/tops" },
-              { label: "BAGS", href: "/category/bags" },
-              { label: "SHOES", href: "/category/shoes" },
-              { label: "ACCESSORIES", href: "/category/accessories" },
-              { label: "SALE", href: "/category/sale" },
-            ].map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="hover:text-[#93452B] transition-colors whitespace-nowrap"
-              >
-                {item.label}
+      {/* 2. Nykaa Fashion Luxe Inspired Single-Line Navbar */}
+      <header className="sticky top-0 z-30 bg-[#0A0A0A] border-b border-[#222222] font-poppins">
+        <div className="w-full px-5 sm:px-10 h-[76px] flex items-center justify-center lg:justify-between gap-6 whitespace-nowrap">
+          <div className="flex items-center gap-10 shrink-0">
+            <Link href="/" className="flex items-center gap-2.5 text-white">
+              <span className="text-[#C89F5D] text-2xl leading-none" aria-hidden="true">
+                ✦
+              </span>
+              <span className="text-2xl sm:text-[26px] font-semibold tracking-[0.18em] uppercase">
+                SOLÈNE <span className="font-normal text-[#C89F5D]">LUXE</span>
+              </span>
+            </Link>
+
+            <nav className="hidden lg:flex items-center gap-8 text-base font-medium text-[#E5E5E5]">
+              <Link href="/shop/women" className="hover:text-[#C89F5D] transition-colors">
+                Women
               </Link>
-            ))}
-          </nav>
+              <Link href="/shop/men" className="hover:text-[#C89F5D] transition-colors">
+                Men
+              </Link>
+              <Link href="/shop/kids" className="hover:text-[#C89F5D] transition-colors">
+                Kids
+              </Link>
+              <Link href="/products" className="hover:text-[#C89F5D] transition-colors">
+                All
+              </Link>
+            </nav>
+          </div>
 
-          {/* Center Brand Logo (Single Line) */}
-          <button
-            type="button"
-            onClick={() => {
-              setWishlistOnly(false);
-              setActiveCategory("all");
-              setShowAllProducts(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="flex items-center gap-2 text-center shrink-0"
-          >
-            <span className="text-xl sm:text-2xl font-semibold tracking-[0.18em] text-[#231D1A] leading-none">
-              SOLÈNE
-            </span>
-          </button>
-
-          {/* Right Utility Icons (Desktop Only) */}
-          <div className="hidden lg:flex items-center gap-4 sm:gap-5 text-[#3D3530]">
+          <div className="hidden lg:flex items-center gap-7 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search, AI Stylist & Visual Search"
-              title="Search, AI Stylist & Image Search"
-              className="hidden lg:inline-flex items-center gap-1.5 hover:text-[#93452B] transition-colors"
+              className="flex items-center gap-2.5 bg-[#191919] border border-[#2C2C2C] hover:border-[#C89F5D]/60 px-4 py-2.5 w-72 xl:w-96 text-left text-sm text-[#9E9E9E] transition-colors"
             >
-              <Search className="w-[18px] h-[18px] stroke-[1.5]" />
+              <Search className="w-4 h-4 text-[#9E9E9E] shrink-0" />
+              <span className="truncate">Search for products, styles, brands</span>
             </button>
 
             <Link
               href="/account"
-              title="Sign In / Profile"
-              aria-label="Sign In / Profile"
-              className="hover:text-[#93452B] transition-colors"
+              className="flex flex-col items-center text-[13px] text-[#E5E5E5] hover:text-[#C89F5D] transition-colors"
             >
-              <User className="w-[18px] h-[18px] stroke-[1.5]" />
+              <User className="w-[22px] h-[22px] stroke-[1.6] mb-0.5" />
+              <span>Account</span>
             </Link>
 
             <button
@@ -403,162 +399,228 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                 const el = document.getElementById("catalog-section");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              aria-label="Wishlist"
-              title="Saved Items"
-              className={`relative hover:text-[#93452B] transition-colors ${
-                wishlistOnly ? "text-[#93452B]" : ""
+              className={`flex flex-col items-center text-[13px] transition-colors ${
+                wishlistOnly ? "text-[#C89F5D]" : "text-[#E5E5E5] hover:text-[#C89F5D]"
               }`}
             >
-              <Heart className="w-[18px] h-[18px] stroke-[1.5]" />
-              {wishlist.length > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#231D1A] text-[9px] text-white">
-                  {wishlist.length}
-                </span>
-              )}
+              <Heart className="w-[22px] h-[22px] stroke-[1.6] mb-0.5" />
+              <span>Wishlist</span>
             </button>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              aria-label="Open bag"
-              className="relative hover:text-[#93452B] transition-colors"
+              className="relative flex flex-col items-center text-[13px] text-[#E5E5E5] hover:text-[#C89F5D] transition-colors"
             >
-              <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5]" />
-              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#93452B] text-[9px] font-medium text-white">
-                {totalBagCount}
-              </span>
+              <div className="relative">
+                <ShoppingBag className="w-[22px] h-[22px] stroke-[1.6] mb-0.5" />
+                <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold text-[#0D0D0D]">
+                  {totalBagCount}
+                </span>
+              </div>
+              <span>Cart</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* 3. Hero Banner (Full-bleed edge-to-edge, 3-image carousel, 3-second timer, no italic) */}
-      <section className="relative w-full bg-[#E8DFD5] overflow-hidden">
-        <div className="relative w-full min-h-[520px] sm:min-h-[600px] flex items-center">
-          {/* Background Editorial Images (All 3 wide landscape fashion banners, no hazy overlay) */}
-          {HERO_SLIDES.map((slide, idx) => (
+      {/* 3. Asymmetric Editorial Fashion Hero — 6-Image Lookbook Stage */}
+      <section
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+        className="relative w-full bg-[#0A0A0A] overflow-hidden border-b border-white/10"
+        aria-label="Lookbook Stage Hero"
+      >
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-146px)]">
+          {/* Left Panel (~42% / 5 of 12 cols): Editorial Storytelling Stage (below image on mobile) */}
+          <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-16 py-8 sm:py-12 lg:py-14 bg-[#0A0A0A] relative z-10 lg:border-r border-white/10">
+            {/* Center Dynamic Editorial Copy */}
+            <div className="my-auto py-4 lg:py-10 w-full">
+              <p className="text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase text-[#C89F5D] mb-4">
+                {currentHero.eyebrow}
+              </p>
+
+              <h1 className="font-merriweather text-4xl sm:text-5xl xl:text-[4rem] font-normal text-[#F5F3EF] leading-[1.08] tracking-tight mb-5">
+                {currentHero.title}
+              </h1>
+
+              <p className="text-xs sm:text-sm text-[#9A9690] font-light leading-relaxed sm:whitespace-nowrap mb-8">
+                {currentHero.subtitle}
+              </p>
+
+              {/* CTAs: Primary Solid Ivory + Secondary AI Search */}
+              <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+                <Link
+                  href={currentHero.ctaHref}
+                  className="btn-ivory inline-flex items-center gap-3 px-7 py-3.5 bg-[#F5F3EF] border border-[#F5F3EF] text-[#0A0A0A] text-[11px] font-semibold tracking-[0.2em] uppercase"
+                >
+                  <span>{currentHero.cta}</span>
+                  <ArrowRight className="btn-arrow w-4 h-4" />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="group inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#F5F3EF]/85 hover:text-[#C89F5D] transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4 text-[#C89F5D] group-hover:scale-110 transition-transform" />
+                  <span>AI &amp; Visual Search</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Bottom Controls: Horizontal Progress Bar + Prev / Next Arrows */}
+            <div className="pt-8 lg:pt-0 flex items-center justify-between gap-6">
+              <div className="flex-1 max-w-[240px]">
+                <div className="progress-track w-full">
+                  <div
+                    key={heroIdx}
+                    className={`progress-fill is-running ${
+                      heroPaused ? "is-paused" : ""
+                    }`}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  aria-label="Previous look"
+                  onClick={() =>
+                    setHeroIdx(
+                      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                    )
+                  }
+                  className="w-10 h-10 border border-white/20 flex items-center justify-center text-[#F5F3EF] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-all cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next look"
+                  onClick={() =>
+                    setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+                  }
+                  className="w-10 h-10 border border-white/20 flex items-center justify-center text-[#F5F3EF] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-all cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Panel (~58% / 7 of 12 cols): Sharp Editorial Frame + 6-Thumbnail Filmstrip (above text on mobile) */}
+          <div className="order-1 lg:order-2 lg:col-span-7 flex flex-col justify-between bg-[#121212] relative border-b lg:border-b-0 border-white/10">
+            {/* Large Sharp-Edged Editorial Image Frame */}
+            <div className="relative w-full h-[380px] sm:h-[520px] lg:h-[calc(100%-116px)] lg:min-h-[500px] overflow-hidden bg-[#141210]">
+              {HERO_SLIDES.map((slide, idx) => (
+                <div
+                  key={slide.image}
+                  className={`hero-stage-slide ${
+                    heroIdx === idx ? "is-active" : ""
+                  }`}
+                >
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className={`hero-stage-img ${slide.align}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/45 via-transparent to-[#0A0A0A]/15" />
+                </div>
+              ))}
+            </div>
+
+            {/* Interactive 6-Thumbnail Filmstrip */}
             <div
-              key={slide.image}
-              className={`absolute inset-0 transition-opacity duration-500 ${
-                heroIdx === idx ? "opacity-100" : "opacity-0 pointer-events-none"
-              }`}
+              className="w-full h-[76px] sm:h-[116px] bg-[#0A0A0A] border-t border-white/10 p-2 sm:p-3 grid grid-cols-6 gap-1.5 sm:gap-2.5"
+              role="tablist"
+              aria-label="Lookbook thumbnails"
             >
-              <img
-                src={slide.image}
-                alt={`Solène ${slide.titleTop} ${slide.titleItalic}`}
-                className={`h-full w-full object-cover contrast-[1.06] ${
-                  idx === 0 ? "object-top" : "object-center"
-                }`}
-              />
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = heroIdx === idx;
+                return (
+                  <button
+                    key={slide.eyebrow}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                    onClick={() => setHeroIdx(idx)}
+                    className={`thumb-btn h-full w-full relative cursor-pointer ${
+                      isActive ? "is-active" : ""
+                    }`}
+                  >
+                    <img
+                      src={slide.thumb}
+                      alt={`${slide.title} thumbnail`}
+                      className={`w-full h-full ${slide.thumbAlign}`}
+                    />
+                    <span className="thumb-num absolute bottom-1 right-1 sm:right-1.5 text-[9px] tracking-widest font-medium text-[#F5F3EF] bg-[#0A0A0A]/75 px-1">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          ))}
-
-          {/* Left Copy */}
-          <div className="relative z-10 max-w-3xl px-6 sm:px-14 lg:px-20 py-16">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] mb-3 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)]">
-              {currentHero.eyebrow}
-            </p>
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.08] sm:whitespace-nowrap text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
-              {currentHero.titleTop}{" "}
-              <span className="text-white font-semibold">
-                {currentHero.titleItalic}
-              </span>
-            </h1>
-            <p className="mt-5 text-sm sm:text-[15px] leading-relaxed max-w-sm text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
-              {currentHero.subtitle}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => scrollToCatalog(currentHero.filter)}
-                className="bg-[#93452B] px-7 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white hover:bg-[#7A3721] transition-colors"
-              >
-                {currentHero.cta}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-2 border border-[#231D1A]/30 bg-[#FBF9F6]/80 px-4 py-3 text-[11px] uppercase tracking-[0.14em] text-[#231D1A] hover:border-[#93452B] hover:text-[#93452B] transition-colors"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#93452B]" />
-                <span>AI &amp; Visual Search</span>
-                <Camera className="w-3.5 h-3.5 text-[#6E625B]" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right Circular Seasonal Stamp */}
-          <div className="hidden md:flex absolute right-10 lg:right-16 top-16 h-24 w-24 rounded-full border border-white/75 items-center justify-center text-center text-white">
-            <div className="leading-tight">
-              <span className="block text-[9px] tracking-[0.2em] uppercase">
-                {currentHero.badgeTop}
-              </span>
-              <span className="block text-[9px] tracking-[0.2em] uppercase">
-                {currentHero.badgeMid}
-              </span>
-              <span className="block font-serif text-lg mt-0.5">
-                {currentHero.badgeYear}
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom Carousel Dots */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-            {HERO_SLIDES.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                aria-label={`Slide ${idx + 1}`}
-                onClick={() => setHeroIdx(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  heroIdx === idx
-                    ? "w-2.5 bg-[#93452B]"
-                    : "w-2 bg-white/80 hover:bg-white"
-                }`}
-              />
-            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. What You Are Searching For (Women / Men / Kids) */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pt-14 pb-6">
-        <div className="text-center mb-9">
-          <h2 className="text-xl sm:text-2xl font-medium tracking-[0.08em] uppercase text-[#231D1A]">
-            WHAT YOU ARE SEARCHING FOR
-          </h2>
-          <div className="mt-2.5 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#93452B]" />
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
+      {/* 4. Partner House Strip (Seamless Brand Marquee) */}
+      <section className="marquee-wrapper border-b border-white/10 bg-[#0A0A0A] h-[52px] flex items-center overflow-hidden">
+        <div className="marquee-track items-center">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup === 1}
+              className="flex items-center gap-12 sm:gap-16 lg:gap-20 pr-12 sm:pr-16 lg:pr-20"
+            >
+              {LUXE_PARTNERS.map((brand) => (
+                <React.Fragment key={`${dup}-${brand}`}>
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(true)}
+                    className="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#9A9690] hover:text-[#C89F5D] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    {brand}
+                  </button>
+                  <span className="text-[#C89F5D]/50 text-[8px]">◆</span>
+                </React.Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Shop By Category — Modern H&M Rectangular Editorial Tiles */}
+      <section className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 pt-12 pb-8">
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
+              Browse By Type
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Shop By Category
+            </h2>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-5">
-          {AUDIENCE_CARDS.map((card) => (
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+          {CATEGORIES.map(({ id, label, image }) => (
             <Link
-              key={card.slug}
-              href={card.href}
-              className="group relative aspect-[3/4] overflow-hidden bg-[#EFEAE4] border border-[#EDE6DF] block"
+              key={id}
+              href={`/category/${id}`}
+              className="group relative aspect-[3/4] overflow-hidden bg-[#181818] block"
             >
               <img
-                src={card.image}
-                alt={`${card.title} Collection`}
-                className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                src={image}
+                alt={label}
+                className="h-full w-full object-cover contrast-[1.05] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-6 text-white">
-                <p className="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-white/80 mb-1">
-                  Explore Collection
-                </p>
-                <h3 className="text-sm sm:text-2xl font-medium tracking-wide">
-                  {card.title}
-                </h3>
-                <p className="hidden sm:block text-xs text-white/85 mt-1">
-                  {card.subtitle}
-                </p>
-                <span className="mt-1 sm:mt-3 inline-block border-b border-white/70 pb-0.5 text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] group-hover:border-white">
-                  Shop {card.title}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-3">
+                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-white group-hover:text-[#E5C68D] transition-colors">
+                  {label}
                 </span>
               </div>
             </Link>
@@ -566,320 +628,249 @@ export function Storefront({ initialProducts }: StorefrontProps) {
         </div>
       </section>
 
-      {/* 4b. Dual Feature Cards (Sale & New Arrivals) */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pt-4 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Left Card: Seasonal Sale -> /category/sale */}
-          <Link
-            href="/category/sale"
-            className="group relative flex items-center overflow-hidden rounded-xl bg-[#EFE6DC] border border-[#E5DACF] min-h-[210px] sm:min-h-[235px] transition-shadow duration-200 hover:shadow-md"
-          >
-            <div className="relative z-10 w-[56%] p-6 sm:p-8">
-              <span className="inline-block rounded-full bg-white/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#93452B]">
-                Seasonal Sale
-              </span>
-              <h3 className="mt-3 text-2xl sm:text-[28px] font-semibold leading-tight text-[#231D1A]">
-                Up to 50% Off
-              </h3>
-              <p className="mt-1.5 text-xs text-[#5C5049]">
-                On selected partner pieces
-              </p>
-              <span className="mt-5 inline-block rounded-md bg-[#231D1A] px-5 py-2.5 text-[11px] font-medium text-white group-hover:bg-[#93452B] transition-colors">
-                Shop Now
-              </span>
-            </div>
-            <div className="absolute right-0 top-0 bottom-0 w-[48%] overflow-hidden">
-              <img
-                src="/images/prod-leather-bag.jpg"
-                alt="Seasonal Sale Handbags"
-                className="h-full w-full object-cover contrast-[1.06] transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-              />
-            </div>
-          </Link>
+      {/* 6. What You Are Searching For — Interactive Accordion & Lookbook Departments */}
+      <section
+        className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 pt-6 pb-10"
+        aria-label="Curated Departments"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
+              Curated Departments
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              What You Are Searching For
+            </h2>
+          </div>
 
-          {/* Right Card: New Arrivals -> /category/new-in */}
-          <Link
-            href="/category/new-in"
-            className="group relative flex items-center overflow-hidden rounded-xl bg-[#EFE6DC] border border-[#E5DACF] min-h-[210px] sm:min-h-[235px] transition-shadow duration-200 hover:shadow-md"
-          >
-            <div className="relative z-10 w-[56%] p-6 sm:p-8">
-              <span className="inline-block rounded-full bg-white/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#93452B]">
-                New Arrivals
-              </span>
-              <h3 className="mt-3 text-2xl sm:text-[28px] font-semibold leading-tight text-[#231D1A]">
-                Discover The Latest Trends
-              </h3>
-              <p className="mt-1.5 text-xs text-[#5C5049]">
-                Fresh seasonal edits &amp; accessories
-              </p>
-              <span className="mt-5 inline-block rounded-md bg-[#231D1A] px-5 py-2.5 text-[11px] font-medium text-white group-hover:bg-[#93452B] transition-colors">
-                Explore Now
-              </span>
+          {/* Right Controls: Layout Toggle + View All */}
+          <div className="flex flex-wrap items-center gap-5 sm:gap-7">
+            <div
+              className="inline-flex items-center p-1 rounded-full bg-[#121212] border border-white/10"
+              role="group"
+              aria-label="Layout view switcher"
+            >
+              <button
+                type="button"
+                onClick={() => setDeptLayout("accordion")}
+                className={`px-4 py-1.5 rounded-full text-[11px] tracking-[0.12em] uppercase font-medium transition-all duration-300 cursor-pointer ${
+                  deptLayout === "accordion"
+                    ? "bg-[#C89F5D] text-[#0A0A0A]"
+                    : "text-[#9A9690] hover:text-[#F5F3EF]"
+                }`}
+              >
+                Accordion
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeptLayout("lookbook")}
+                className={`px-4 py-1.5 rounded-full text-[11px] tracking-[0.12em] uppercase font-medium transition-all duration-300 cursor-pointer ${
+                  deptLayout === "lookbook"
+                    ? "bg-[#C89F5D] text-[#0A0A0A]"
+                    : "text-[#9A9690] hover:text-[#F5F3EF]"
+                }`}
+              >
+                Lookbook
+              </button>
             </div>
-            <div className="absolute right-0 top-0 bottom-0 w-[48%] overflow-hidden">
-              <img
-                src="/images/prod-w-acc-3.jpg"
-                alt="Discover The Latest Trends"
-                className="h-full w-full object-cover object-top contrast-[1.06] transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-              />
-            </div>
-          </Link>
-        </div>
-      </section>
 
-      {/* 5. Shop By Category */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pt-10 pb-10">
-        <div className="text-center mb-9">
-          <h2 className="font-serif text-2xl sm:text-[28px] tracking-[0.1em] uppercase text-[#231D1A]">
-            SHOP BY CATEGORY
-          </h2>
-          <div className="mt-2.5 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#93452B]" />
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
+            <Link
+              href="/products"
+              className="editorial-link text-xs tracking-[0.2em] uppercase text-[#F5F3EF]/90 hover:text-[#C89F5D] transition-colors"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4 text-[#C89F5D]" />
+            </Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6 justify-items-center">
-          {CATEGORIES.map(({ id, label, image }) => (
-            <Link
-              key={id}
-              href={`/category/${id}`}
-              className="group flex flex-col items-center gap-3 text-center"
-            >
-              <div className="relative h-24 w-24 sm:h-28 sm:w-28 lg:h-[124px] lg:w-[124px] rounded-full overflow-hidden border-2 border-[#E4D9CE] group-hover:border-[#93452B] group-hover:shadow-md transition-all duration-200 shadow-sm">
+        {/* Interactive Cards Grid */}
+        <div
+          className={
+            deptLayout === "accordion" ? "layout-accordion" : "layout-lookbook"
+          }
+        >
+          {DEPARTMENTS.map((dept) => {
+            const isActive = activeDept === dept.slug;
+            const pieceCount = products.filter(
+              (p) => p.audience === dept.slug
+            ).length;
+
+            return (
+              <article
+                key={dept.slug}
+                data-id={dept.slug}
+                tabIndex={0}
+                role="button"
+                aria-expanded={isActive}
+                onMouseEnter={() => {
+                  if (
+                    typeof window !== "undefined" &&
+                    window.innerWidth >= 1024
+                  ) {
+                    setActiveDept(dept.slug);
+                  }
+                }}
+                onClick={() => setActiveDept(dept.slug)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveDept(dept.slug);
+                  }
+                }}
+                className={`dept-card group ${isActive ? "is-active" : ""}`}
+              >
                 <img
-                  src={image}
-                  alt={label}
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  src={dept.image}
+                  alt={dept.alt}
+                  className="dept-img absolute inset-0 w-full h-full object-cover object-top"
                 />
-              </div>
-              <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#231D1A] group-hover:text-[#93452B] transition-colors">
-                {label}
-              </span>
+
+                {/* Bottom Gradient for text legibility while keeping subject clear */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/20 via-40% to-transparent" />
+
+                {/* Top Metadata Row */}
+                <div className="absolute top-6 left-6 right-6 flex items-center justify-end z-10">
+                  <span className="px-3 py-1 rounded-full text-[10px] tracking-[0.18em] uppercase bg-[#0A0A0A]/55 backdrop-blur-md border border-white/15 text-[#F5F3EF]/90">
+                    {pieceCount} {pieceCount === 1 ? "Piece" : "Pieces"}
+                  </span>
+                </div>
+
+                {/* Bottom Content */}
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 z-10">
+                  <h3 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold text-[#F5F3EF] leading-none mb-2">
+                    {dept.title}
+                  </h3>
+                  <p className="text-sm text-[#F5F3EF]/75 font-light tracking-wide">
+                    {dept.tag}
+                  </p>
+
+                  {/* Expandable Details */}
+                  <div className="dept-details">
+                    <div className="dept-details-inner">
+                      <div className="flex flex-wrap gap-2 mb-5">
+                        {dept.pills.map((pill) => (
+                          <Link
+                            key={pill.label}
+                            href={pill.href}
+                            onClick={(e) => e.stopPropagation()}
+                            className="filter-pill px-3.5 py-1.5 rounded-full text-[11px] tracking-wider uppercase border border-white/20 bg-[#0A0A0A]/45 text-[#F5F3EF]/85"
+                          >
+                            {pill.label}
+                          </Link>
+                        ))}
+                      </div>
+
+                      <Link
+                        href={dept.href}
+                        onClick={(e) => e.stopPropagation()}
+                        className="cta-gold inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#C89F5D]/70 text-[11px] tracking-[0.2em] uppercase font-medium text-[#F5F3EF]"
+                      >
+                        <span>Explore Collection</span>
+                        <ArrowRight className="arrow-icon w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6b. H&M-Style NEW IN Section (Full-Width 6x2 Edge-to-Edge Grid) */}
+      <section className="w-full pt-6 pb-10">
+        <div className="w-full px-4 sm:px-8 pb-6 flex items-end justify-between">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
+              Just Arrived
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              New In
+            </h2>
+          </div>
+          <Link
+            href="/category/new-in"
+            aria-label="View all New In"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
+          >
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="w-full grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-0 bg-white">
+          {newInProducts.map((product) => (
+            <Link
+              key={`newin-${product.id}`}
+              href={`/product/${product.id}`}
+              title={`${product.title} — $${product.price.toFixed(2)}`}
+              className="group relative aspect-[3/4] bg-white p-3 sm:p-5 overflow-hidden block transition-all duration-150 hover:ring-1 hover:ring-inset hover:ring-black"
+            >
+              <img
+                src={product.image}
+                alt={product.title}
+                className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+              />
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 5b. Editorial Dual Split Banner (Men's & Women's Collections) */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden">
-          {/* Left Panel: Men's Collection */}
-          <Link
-            href="/shop/men"
-            className="group relative bg-[#161311] text-white min-h-[240px] sm:min-h-[260px] grid grid-cols-12 items-center overflow-hidden"
-          >
-            <div className="col-span-5 h-full relative overflow-hidden">
-              <img
-                src="/images/prod-men-shirt.jpg"
-                alt="Crafted Menswear Collection"
-                className="h-full w-full object-cover contrast-[1.08] transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-              />
-            </div>
-            <div className="col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-              <h3 className="text-xl sm:text-2xl font-medium uppercase tracking-[0.06em] leading-snug text-white">
-                CRAFTED FOR WHAT&apos;S NEXT
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-white/75 max-w-[280px]">
-                Curated menswear staples from boardrooms to city evenings.
-              </p>
-              <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#B88346] px-5 py-2 text-[11px] font-medium text-white group-hover:bg-[#93452B] transition-colors">
-                <span>Explore Men&apos;s Collection</span>
-                <span aria-hidden="true">→</span>
-              </span>
-            </div>
-          </Link>
-
-          {/* Right Panel: Women's Collection */}
-          <Link
-            href="/shop/women"
-            className="group relative bg-[#5E412B] text-white min-h-[240px] sm:min-h-[260px] grid grid-cols-12 items-center overflow-hidden"
-          >
-            <div className="col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-              <h3 className="text-xl sm:text-2xl font-medium uppercase tracking-[0.06em] leading-snug text-white">
-                ELEGANCE FOR EVERY MOMENT
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-white/80 max-w-[280px]">
-                Timeless silhouettes for modern women who make every moment count.
-              </p>
-              <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#B88346] px-5 py-2 text-[11px] font-medium text-white group-hover:bg-[#93452B] transition-colors">
-                <span>Explore Women&apos;s Collection</span>
-                <span aria-hidden="true">→</span>
-              </span>
-            </div>
-            <div className="col-span-5 h-full relative overflow-hidden">
-              <img
-                src="/images/prod-cashmere-knit.jpg"
-                alt="Elegance Women's Collection"
-                className="h-full w-full object-cover object-top contrast-[1.06] transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-              />
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* 5. Best Sellers / Curated Grid */}
+      {/* 9. Best Sellers — Full-Width 4-Column Editorial Product Grid */}
       <section
         id="catalog-section"
-        className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pt-6 pb-16"
+        className="w-full pb-16"
       >
-        <div className="text-center mb-9">
-          <h2 className="font-serif text-2xl sm:text-[28px] tracking-[0.1em] uppercase text-[#231D1A]">
-            {wishlistOnly
-              ? "SAVED PIECES"
-              : activeCategory !== "all"
-              ? activeCategory.replace("-", " ")
-              : showAllProducts
-              ? "THE FULL CURATION"
-              : "BEST SELLERS"}
-          </h2>
-          <div className="mt-2.5 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#93452B]" />
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
+        <div className="flex items-end justify-between px-4 sm:px-8 mb-7">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
+              {wishlistOnly ? "Your Edit" : "Most Coveted"}
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              {wishlistOnly ? "Saved Pieces" : "Best Sellers"}
+            </h2>
           </div>
-          {(activeCategory !== "all" || wishlistOnly) && (
+          {wishlistOnly ? (
             <button
               type="button"
-              onClick={() => {
-                setActiveCategory("all");
-                setWishlistOnly(false);
-              }}
-              className="mt-3 text-[11px] uppercase tracking-[0.14em] text-[#93452B] hover:underline"
+              onClick={() => setWishlistOnly(false)}
+              className="text-xs font-medium uppercase tracking-[0.14em] text-[#C89F5D] hover:underline"
             >
-              Reset Filter
+              Show All
             </button>
+          ) : (
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D]"
+            >
+              <span>View All Products</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-          {displayedProducts.map((product) => {
-            const isSaved = wishlist.includes(product.id);
-            return (
-              <div
-                key={product.id}
-                className="group flex flex-col bg-white border border-[#EDE6DF] overflow-hidden transition-shadow duration-200 hover:shadow-md"
-              >
-                {/* Product Image (Edge-to-edge, crisp contrast) */}
-                <Link
-                  href={`/product/${product.id}`}
-                  className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
-                >
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="h-full w-full object-cover contrast-[1.06] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                  />
-
-                  {product.isNew && (
-                    <span className="absolute left-2 top-2 bg-[#93452B] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white">
-                      NEW
-                    </span>
-                  )}
-                  {!product.isNew && product.isSale && (
-                    <span className="absolute left-2 top-2 bg-[#231D1A] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white">
-                      SALE
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    aria-label="Toggle wishlist"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      toggleWishlist(product.id);
-                    }}
-                    className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#4E443E] hover:text-[#93452B] transition-colors"
-                  >
-                    <Heart
-                      className={`w-3.5 h-3.5 ${
-                        isSaved ? "fill-[#93452B] text-[#93452B]" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {/* Minimal hover quick-action bar */}
-                  <div className="absolute inset-x-2 bottom-2 flex gap-1.5 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleAddToCart(
-                          product,
-                          product.colors[0]?.name || "Default",
-                          product.sizes[0] || "One Size"
-                        );
-                        setCartOpen(true);
-                      }}
-                      className="flex-1 bg-[#FBF9F6]/95 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#231D1A] hover:bg-[#231D1A] hover:text-white transition-colors"
-                    >
-                      Add to Bag
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleTrackAffiliateClick(product);
-                      }}
-                      title={`Buy at ${product.partnerName}`}
-                      className="bg-[#93452B] px-2.5 py-1.5 text-white hover:bg-[#7A3721] transition-colors flex items-center justify-center"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                    </button>
-                  </div>
-                </Link>
-
-                {/* Product Meta */}
-                <div className="p-3 text-center">
-                  <Link
-                    href={`/product/${product.id}`}
-                    className="block text-sm font-bold text-[#231D1A] truncate hover:text-[#93452B] transition-colors"
-                  >
-                    {product.title}
-                  </Link>
-                  <div className="mt-0.5 flex items-center justify-center gap-1.5">
-                    <span className="text-xs font-semibold text-[#231D1A]">
-                      ${product.price.toFixed(2)}
-                    </span>
-                    {product.originalPrice && product.originalPrice > product.price && (
-                      <span className="text-[11px] text-[#A2958B] line-through">
-                        ${product.originalPrice.toFixed(2)}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Color Swatches */}
-                  <div className="mt-2 flex items-center justify-center gap-1.5">
-                    {product.colors.slice(0, 4).map((swatch) => (
-                      <span
-                        key={swatch.name}
-                        title={swatch.name}
-                        className="h-3 w-3 rounded-full border border-[#D8CEC4]"
-                        style={{ backgroundColor: swatch.hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[#242424] border-y border-[#242424]">
+          {bestSellers.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              isSaved={wishlist.includes(product.id)}
+              onToggleWishlist={toggleWishlist}
+              onQuickAdd={(p, color, size) => {
+                handleAddToCart(p, color, size);
+                setCartOpen(true);
+              }}
+              onTrackAffiliate={handleTrackAffiliateClick}
+            />
+          ))}
         </div>
 
-        {displayedProducts.length === 0 && (
-          <p className="text-center text-sm text-[#6E625B] py-10">
-            No pieces match this filter yet.
-          </p>
-        )}
-
-        {activeCategory === "all" && !wishlistOnly && products.length > 4 && (
+        {!wishlistOnly && (
           <div className="mt-10 text-center">
             <Link
               href="/products"
-              className="inline-block border border-[#B8ACA2] bg-white px-7 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[#231D1A] hover:border-[#93452B] hover:text-[#93452B] transition-colors"
+              className="inline-block border border-[#333333] bg-[#141414] px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors"
             >
               VIEW ALL PRODUCTS
             </Link>
@@ -887,348 +878,70 @@ export function Storefront({ initialProducts }: StorefrontProps) {
         )}
       </section>
 
-      {/* 7. Top Product Section */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pb-16">
-        <div className="text-center mb-9">
-          <h2 className="text-xl sm:text-2xl font-medium tracking-[0.08em] uppercase text-[#231D1A]">
-            TOP PRODUCT
-          </h2>
-          <div className="mt-2.5 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#93452B]" />
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
+      {/* 10. Top Product Section — Full-Width Horizontal Scroll */}
+      <section className="w-full pb-16">
+        <div className="flex items-end justify-between px-4 sm:px-8 mb-7">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
+              Trending Now
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Top Product
+            </h2>
           </div>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D]"
+          >
+            <span>View All Products</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="w-full flex overflow-x-auto snap-x snap-mandatory gap-[1px] bg-[#242424] border-y border-[#242424]">
           {topProducts.map((product) => (
             <div
               key={`top-${product.id}`}
-              className="group flex flex-col bg-white border border-[#EDE6DF] overflow-hidden transition-shadow duration-200 hover:shadow-md"
+              className="w-[50%] lg:w-[25%] shrink-0 snap-start"
             >
-              <Link
-                href={`/product/${product.id}`}
-                className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
-              >
-                <img
-                  src={product.image}
-                  alt={product.title}
-                  className="h-full w-full object-cover contrast-[1.06] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-2 top-2 bg-[#231D1A]/85 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white">
-                  {product.audience}
-                </span>
-                <div className="absolute inset-x-2 bottom-2 flex gap-1.5 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleAddToCart(
-                        product,
-                        product.colors[0]?.name || "Default",
-                        product.sizes[0] || "One Size"
-                      );
-                      setCartOpen(true);
-                    }}
-                    className="flex-1 bg-[#FBF9F6]/95 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#231D1A] hover:bg-[#231D1A] hover:text-white transition-colors"
-                  >
-                    Add to Bag
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleTrackAffiliateClick(product);
-                    }}
-                    title={`Buy at ${product.partnerName}`}
-                    className="bg-[#93452B] px-2.5 py-1.5 text-white hover:bg-[#7A3721] transition-colors flex items-center justify-center"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
-                </div>
-              </Link>
-              <div className="p-3 text-center">
-                <Link
-                  href={`/product/${product.id}`}
-                  className="block text-sm font-bold text-[#231D1A] truncate hover:text-[#93452B] transition-colors"
-                >
-                  {product.title}
-                </Link>
-                <p className="mt-0.5 text-xs font-semibold text-[#231D1A]">
-                  ${product.price.toFixed(2)} · <span className="font-medium text-[#6E625B]">{product.partnerName}</span>
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 8. Split Promotional Carousel (3-second horizontal slide) */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pb-16">
-        <div className="relative overflow-hidden">
-          <div
-            className="flex transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(-${promoIdx * 100}%)` }}
-          >
-            {/* Slide 1 */}
-            <div className="w-full shrink-0 grid grid-cols-1 md:grid-cols-2">
-              <div className="relative bg-[#93452B] text-white overflow-hidden min-h-[290px] flex items-center">
-                <div className="relative z-10 w-[58%] p-7 sm:p-10">
-                  <h3 className="text-2xl sm:text-[32px] font-semibold leading-[1.15]">
-                    Timeless Pieces, Endless Possibilities
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-white/85 max-w-[240px]">
-                    Elevate your wardrobe with versatile staples for every season.
-                  </p>
-                  <Link
-                    href="/shop/women"
-                    className="mt-6 inline-block bg-[#FBF9F6] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#231D1A] hover:bg-white transition-colors"
-                  >
-                    SHOP NOW
-                  </Link>
-                </div>
-                <div className="absolute right-0 top-0 bottom-0 w-[46%] overflow-hidden rounded-tl-[160px]">
-                  <img
-                    src="/images/promo-timeless.jpg"
-                    alt="Timeless wardrobe staples"
-                    className="h-full w-full object-cover contrast-[1.06]"
-                  />
-                </div>
-              </div>
-
-              <div className="relative bg-[#EAE2D8] overflow-hidden min-h-[290px] flex items-center">
-                <img
-                  src="/images/promo-vase.jpg"
-                  alt="Minimalist ceramic vase and arch"
-                  className="absolute inset-0 h-full w-full object-cover object-right contrast-[1.06]"
-                />
-                <div className="relative z-10 max-w-sm p-7 sm:p-10">
-                  <h3 className="text-2xl sm:text-[34px] font-semibold text-[#231D1A] leading-tight">
-                    Enjoy 15% Off
-                  </h3>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#5C5049]">
-                    YOUR FIRST ORDER
-                  </p>
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#5C5049] max-w-[250px]">
-                    Sign up and be the first to know about new arrivals, exclusive offers, and more.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const el = document.getElementById("newsletter-section");
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="mt-6 bg-[#93452B] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#7A3721] transition-colors"
-                  >
-                    SIGN UP &amp; SAVE 15%
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Slide 2: Menswear & Winter Outerwear */}
-            <div className="w-full shrink-0 grid grid-cols-1 md:grid-cols-2">
-              <div className="relative bg-[#EAE2D8] overflow-hidden min-h-[290px] flex items-center">
-                <div className="relative z-10 w-[58%] p-7 sm:p-10">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#93452B] mb-1">
-                    MEN&apos;S CURATION
-                  </p>
-                  <h3 className="text-2xl sm:text-[32px] font-semibold text-[#231D1A] leading-[1.15]">
-                    Tailored Menswear, Modern Edge
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#5C5049] max-w-[240px]">
-                    Structured wool overcoats, overshirts, and artisanal leather staples.
-                  </p>
-                  <Link
-                    href="/shop/men"
-                    className="mt-6 inline-block bg-[#93452B] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#7A3721] transition-colors"
-                  >
-                    EXPLORE MEN
-                  </Link>
-                </div>
-                <div className="absolute right-0 top-0 bottom-0 w-[46%] overflow-hidden rounded-tl-[160px]">
-                  <img
-                    src="/images/prod-men-coat.jpg"
-                    alt="Tailored Menswear"
-                    className="h-full w-full object-cover object-top contrast-[1.06]"
-                  />
-                </div>
-              </div>
-
-              <div className="relative bg-[#93452B] text-white overflow-hidden min-h-[290px] flex items-center">
-                <div className="relative z-10 w-[58%] p-7 sm:p-10">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-white/75 mb-1">
-                    COLD WEATHER EDIT
-                  </p>
-                  <h3 className="text-2xl sm:text-[32px] font-semibold leading-[1.15]">
-                    The Winter Coat Collection
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-white/85 max-w-[240px]">
-                    Warmth without compromise. Curated merino wool and cashmere layers.
-                  </p>
-                  <Link
-                    href="/category/tops"
-                    className="mt-6 inline-block bg-[#FBF9F6] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#231D1A] hover:bg-white transition-colors"
-                  >
-                    SHOP WINTER
-                  </Link>
-                </div>
-                <div className="absolute right-0 top-0 bottom-0 w-[46%] overflow-hidden rounded-tl-[160px]">
-                  <img
-                    src="/images/prod-wool-coat.jpg"
-                    alt="Winter Coat Collection"
-                    className="h-full w-full object-cover object-top contrast-[1.06]"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Slide 3: Kids & AI Visual Discovery */}
-            <div className="w-full shrink-0 grid grid-cols-1 md:grid-cols-2">
-              <div className="relative bg-[#93452B] text-white overflow-hidden min-h-[290px] flex items-center">
-                <div className="relative z-10 w-[58%] p-7 sm:p-10">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-white/75 mb-1">
-                    KIDS&apos; DEPARTMENT
-                  </p>
-                  <h3 className="text-2xl sm:text-[32px] font-semibold leading-[1.15]">
-                    Thoughtful Essentials for Kids
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-white/85 max-w-[240px]">
-                    Soft organic knits and heritage outerwear made for everyday comfort.
-                  </p>
-                  <Link
-                    href="/shop/kids"
-                    className="mt-6 inline-block bg-[#FBF9F6] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#231D1A] hover:bg-white transition-colors"
-                  >
-                    SHOP KIDS
-                  </Link>
-                </div>
-                <div className="absolute right-0 top-0 bottom-0 w-[46%] overflow-hidden rounded-tl-[160px]">
-                  <img
-                    src="/images/prod-kids-jacket.jpg"
-                    alt="Kids Heritage Essentials"
-                    className="h-full w-full object-cover object-top contrast-[1.06]"
-                  />
-                </div>
-              </div>
-
-              <div className="relative bg-[#EAE2D8] overflow-hidden min-h-[290px] flex items-center">
-                <div className="relative z-10 w-[58%] p-7 sm:p-10">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#93452B] mb-1">
-                    AI &amp; VISUAL SEARCH
-                  </p>
-                  <h3 className="text-2xl sm:text-[32px] font-semibold text-[#231D1A] leading-[1.15]">
-                    Style Search, Reimagined
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#5C5049] max-w-[240px]">
-                    Upload an inspiration photo or describe your occasion to find exact partner matches.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSearchOpen(true)}
-                    className="mt-6 bg-[#93452B] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#7A3721] transition-colors"
-                  >
-                    TRY AI SEARCH
-                  </button>
-                </div>
-                <div className="absolute right-0 top-0 bottom-0 w-[46%] overflow-hidden rounded-tl-[160px]">
-                  <img
-                    src="/images/prod-gold-earrings.jpg"
-                    alt="AI and Visual Style Discovery"
-                    className="h-full w-full object-cover contrast-[1.06]"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Controls */}
-          <div className="mt-4 flex items-center justify-center gap-2">
-            {[0, 1, 2].map((idx) => (
-              <button
-                key={idx}
-                type="button"
-                aria-label={`Promo slide ${idx + 1}`}
-                onClick={() => setPromoIdx(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  promoIdx === idx
-                    ? "w-5 bg-[#93452B]"
-                    : "w-2 bg-[#D6C9BE] hover:bg-[#93452B]/60"
-                }`}
+              <ProductCard
+                product={product}
+                badgeText={product.audience}
+                isSaved={wishlist.includes(product.id)}
+                onToggleWishlist={toggleWishlist}
+                onQuickAdd={(p, color, size) => {
+                  handleAddToCart(p, color, size);
+                  setCartOpen(true);
+                }}
+                onTrackAffiliate={handleTrackAffiliateClick}
               />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Loved By Our Customers */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 pb-16">
-        <div className="text-center mb-10">
-          <h2 className="font-serif text-2xl sm:text-[26px] tracking-[0.1em] uppercase text-[#231D1A]">
-            LOVED BY OUR CUSTOMERS
-          </h2>
-          <div className="mt-2.5 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#93452B]" />
-            <span className="h-[1px] w-16 bg-[#DDD3C9]" />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((item) => (
-            <div
-              key={item.name}
-              className="border border-[#EDE6DF] bg-white px-7 py-7 flex flex-col justify-between"
-            >
-              <div className="flex gap-3">
-                <span className="font-serif text-4xl leading-none text-[#93452B] select-none">
-                  “
-                </span>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#4E443E] pt-1">
-                  {item.quote}
-                </p>
-              </div>
-              <div className="mt-5 flex items-center gap-3 pl-6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EFEAE4] font-serif text-xs text-[#93452B] border border-[#DFD5CA]">
-                  {item.initials}
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#231D1A]">
-                    {item.name}
-                  </p>
-                  <p className="text-[11px] tracking-widest text-[#93452B]">
-                    ★★★★★
-                  </p>
-                </div>
-              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 8. Newsletter Strip */}
+      {/* 11. Newsletter */}
       <section
         id="newsletter-section"
-        className="relative bg-[#F5EFE8] border-t border-[#EAE0D5] overflow-hidden"
+        className="bg-[#121212] border-t border-[#222222]"
       >
-        <BotanicalSprig className="hidden sm:block absolute left-2 bottom-0 w-28 h-28 text-[#B59B88]/55 pointer-events-none" />
-        <div className="mx-auto max-w-[1200px] px-6 sm:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4 sm:pl-14">
-            <Mail className="w-8 h-8 text-[#93452B] stroke-[1.1] shrink-0" />
-            <div>
-              <h3 className="font-serif text-2xl text-[#231D1A]">Stay in the Know</h3>
-              <p className="text-xs text-[#5C5049] mt-0.5">
-                Subscribe to get 15% off your first order and be the first to know about new arrivals &amp; offers.
-              </p>
-            </div>
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D] mb-1">
+              PRIVATE ACCESS
+            </p>
+            <h3 className="text-2xl font-semibold text-white">
+              Join The Solène Luxe Edit
+            </h3>
+            <p className="text-xs text-[#A3A3A3] mt-1">
+              Receive 15% off your first partner order and early access to seasonal curations.
+            </p>
           </div>
 
-          <div className="w-full md:w-auto min-w-[300px] sm:min-w-[400px]">
+          <div className="w-full md:w-auto min-w-[300px] sm:min-w-[420px]">
             {newsletterDone ? (
-              <p className="bg-white border border-[#DDD3C9] px-4 py-3 text-xs text-[#93452B]">
-                Thank you for subscribing. Your 15% welcome code is <strong>SOLENE15</strong>.
+              <p className="bg-[#1A1A1A] border border-[#333333] px-4 py-3 text-xs text-[#C89F5D]">
+                Welcome to Solène Luxe. Your code is <strong>SOLENE15</strong>.
               </p>
             ) : (
               <form
@@ -1244,126 +957,84 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="flex-1 bg-white border border-r-0 border-[#DDD3C9] px-4 py-2.5 text-xs text-[#231D1A] placeholder:text-[#9A8E85] focus:outline-none focus:border-[#93452B]"
+                  className="flex-1 bg-[#1A1A1A] border border-r-0 border-[#2E2E2E] px-4 py-3 text-xs text-white placeholder:text-[#7A7A7A] focus:outline-none focus:border-[#C89F5D]"
                 />
                 <button
                   type="submit"
-                  className="bg-[#93452B] px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-white hover:bg-[#7A3721] transition-colors"
+                  className="bg-[#C89F5D] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0D0D0D] hover:bg-[#D9B477] transition-colors"
                 >
-                  SUBSCRIBE
+                  Subscribe
                 </button>
               </form>
             )}
-            <p className="mt-1.5 text-[10px] text-[#7D7067]">
-              By subscribing, you agree to our <span className="underline">Privacy Policy</span>.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* 9. Footer */}
-      <footer className="bg-[#8F4329] text-white/90">
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 py-14 grid grid-cols-2 md:grid-cols-5 gap-8">
+      {/* 13. Minimal Luxe Footer */}
+      <footer className="bg-[#080808] border-t border-[#1F1F1F] text-[#A3A3A3]">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 py-14 grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            <p className="font-serif text-2xl tracking-[0.16em] text-white">SOLÈNE</p>
-            <p className="mt-3 text-xs leading-relaxed text-white/75 max-w-[190px]">
-              Timeless elegance. Modern women. Effortless style curated from global boutiques.
+            <p className="text-lg font-semibold tracking-[0.18em] text-white uppercase">
+              <span className="text-[#C89F5D]">✦</span> SOLÈNE{" "}
+              <span className="font-normal text-[#C89F5D]">LUXE</span>
             </p>
-            <div className="mt-5 flex items-center gap-3 text-xs text-white/80">
-              <span className="border border-white/30 px-2 py-0.5">IG</span>
-              <span className="border border-white/30 px-2 py-0.5">FB</span>
-              <span className="border border-white/30 px-2 py-0.5">PIN</span>
-              <span className="border border-white/30 px-2 py-0.5">TT</span>
-            </div>
+            <p className="mt-3 text-xs leading-relaxed text-[#7A7A7A] max-w-[220px]">
+              Curated luxury fashion, menswear, and kids&apos; essentials from global partner houses.
+            </p>
           </div>
 
           <div>
-            <h4 className="text-[11px] uppercase tracking-[0.18em] text-white mb-4">
-              SHOP
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white mb-4">
+              Shop
             </h4>
-            <ul className="space-y-2 text-xs text-white/75">
-              {["New In", "Dresses", "Clothing", "Bags", "Shoes", "Accessories", "Sale"].map(
-                (item) => (
-                  <li key={item}>
-                    <button
-                      type="button"
-                      onClick={() => scrollToCatalog("all")}
-                      className="hover:text-white transition-colors"
-                    >
-                      {item}
-                    </button>
-                  </li>
-                )
-              )}
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/shop/women" className="hover:text-[#C89F5D]">Women</Link></li>
+              <li><Link href="/shop/men" className="hover:text-[#C89F5D]">Men</Link></li>
+              <li><Link href="/shop/kids" className="hover:text-[#C89F5D]">Kids</Link></li>
+              <li><Link href="/products" className="hover:text-[#C89F5D]">All Products</Link></li>
+              <li><Link href="/category/sale" className="hover:text-[#C89F5D]">Sale</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[11px] uppercase tracking-[0.18em] text-white mb-4">
-              CUSTOMER CARE
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white mb-4">
+              Categories
             </h4>
-            <ul className="space-y-2 text-xs text-white/75">
-              <li>Partner Shipping Info</li>
-              <li>Returns &amp; Exchanges</li>
-              <li>Size Guide</li>
-              <li>FAQs</li>
-              <li>
-                <Link href="/account" className="hover:text-white underline">
-                  My Account
-                </Link>
-              </li>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/category/dresses" className="hover:text-[#C89F5D]">Dresses</Link></li>
+              <li><Link href="/category/tops" className="hover:text-[#C89F5D]">Tops &amp; Coats</Link></li>
+              <li><Link href="/category/bags" className="hover:text-[#C89F5D]">Bags</Link></li>
+              <li><Link href="/category/shoes" className="hover:text-[#C89F5D]">Shoes</Link></li>
+              <li><Link href="/category/accessories" className="hover:text-[#C89F5D]">Accessories</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[11px] uppercase tracking-[0.18em] text-white mb-4">
-              ABOUT US
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white mb-4">
+              Client Services
             </h4>
-            <ul className="space-y-2 text-xs text-white/75">
-              <li>Our Story</li>
-              <li>Sustainability</li>
-              <li>Partner Boutiques</li>
-              <li>Affiliate Disclosure</li>
-              <li>Lookbook</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-[11px] uppercase tracking-[0.18em] text-white mb-4">
-              CONTACT US
-            </h4>
-            <ul className="space-y-2 text-xs text-white/75">
-              <li>hello@solene-edit.com</li>
-              <li>+1 (555) 123-4567</li>
-              <li>123 Mercer Street, New York, NY 10012</li>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/account" className="hover:text-[#C89F5D]">My Account</Link></li>
+              <li><Link href="/login" className="hover:text-[#C89F5D]">Sign In / Register</Link></li>
+              <li>Partner Shipping &amp; Returns</li>
+              <li>hello@solene-luxe.com</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-white/15">
-          <div className="mx-auto max-w-[1280px] px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/70">
-            <div className="flex flex-wrap items-center gap-4">
-              <span>© 2026 Solène. All Rights Reserved.</span>
-              <span>Terms &amp; Conditions</span>
+        <div className="border-t border-[#1A1A1A]">
+          <div className="mx-auto max-w-[1440px] px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#737373]">
+            <span>© 2026 Solène Luxe. All Rights Reserved.</span>
+            <div className="flex items-center gap-5">
               <span>Privacy Policy</span>
+              <span>Terms of Service</span>
               <span>Affiliate Disclosure</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="mr-1">We Accept:</span>
-              {["VISA", "MC", "AMEX", "Apple Pay", "PayPal"].map((badge) => (
-                <span
-                  key={badge}
-                  className="bg-white text-[#231D1A] px-2 py-0.5 text-[9px] font-medium rounded-[2px]"
-                >
-                  {badge}
-                </span>
-              ))}
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Drawers */}
       <CartDrawer
         open={cartOpen}
         items={cart}

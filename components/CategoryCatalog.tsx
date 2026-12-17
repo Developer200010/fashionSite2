@@ -9,12 +9,11 @@ import {
   Sparkles,
   Camera,
   ShoppingBag,
-  ExternalLink,
-  Heart,
 } from "lucide-react";
 import type { CartItem, CategorySlug, Product } from "@/lib/types";
 import { CartDrawer } from "./CartDrawer";
 import { SearchDrawer } from "./SearchDrawer";
+import { ProductCard } from "./ProductCard";
 import {
   FilterSidePanel,
   DEFAULT_FILTERS,
@@ -312,45 +311,93 @@ export function CategoryCatalog({ slug, initialProducts }: CategoryCatalogProps)
   const info = CATEGORY_INFO[slug];
   const totalBagCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+  const quickTabs = [
+    { key: "all", label: "All", type: "reset" as const },
+    { key: "women", label: "Women", type: "audience" as const },
+    { key: "men", label: "Men", type: "audience" as const },
+    { key: "kids", label: "Kids", type: "audience" as const },
+    ...(slug === "all"
+      ? [
+          { key: "bags", label: "Bags", type: "category" as const },
+          { key: "shoes", label: "Footwear", type: "category" as const },
+          { key: "accessories", label: "Accessories", type: "category" as const },
+        ]
+      : []),
+  ];
+
+  const isTabActive = (tab: (typeof quickTabs)[number]) => {
+    if (tab.type === "reset") {
+      return filters.audience === "all" && filters.category === "all";
+    }
+    if (tab.type === "audience") {
+      return filters.audience === tab.key && filters.category === "all";
+    }
+    return filters.category === tab.key;
+  };
+
+  const handleTabClick = (tab: (typeof quickTabs)[number]) => {
+    if (tab.type === "reset") {
+      setFilters((prev) => ({ ...prev, audience: "all", category: "all" }));
+    } else if (tab.type === "audience") {
+      setFilters((prev) => ({
+        ...prev,
+        audience: tab.key as FilterState["audience"],
+        category: "all",
+      }));
+    } else {
+      setFilters((prev) => ({
+        ...prev,
+        audience: "all",
+        category: tab.key as FilterState["category"],
+      }));
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F6] text-[#231D1A] pb-16 lg:pb-0">
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-[#FBF9F6] border-b border-[#EDE6DF]">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <div className="min-h-screen flex flex-col bg-[#0C0C0B] text-[#F5F3EF] pb-16 lg:pb-0">
+      {/* Top Sticky Navbar */}
+      <header className="sticky top-0 z-40 w-full bg-[#0C0C0B]/85 backdrop-blur-md border-b border-white/10 font-poppins">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#5C5049] hover:text-[#93452B] transition-colors"
+            className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] uppercase text-[#9A968E] hover:text-[#F5F3EF] transition-colors p-2 -ml-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Home</span>
+            <span className="hidden sm:inline">Home</span>
           </Link>
 
           <Link
             href="/"
-            className="text-xl font-semibold tracking-[0.18em] text-[#231D1A]"
+            className="flex items-center gap-2 text-lg sm:text-xl tracking-[0.26em] font-semibold text-[#F5F3EF] hover:opacity-90 transition-opacity uppercase"
           >
-            SOLÈNE
+            <span className="text-[#C89F5D] text-sm leading-none">✦</span>
+            <span>
+              SOLÈNE{" "}
+              <span className="font-light tracking-[0.32em] text-[#C89F5D]">
+                LUXE
+              </span>
+            </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 sm:gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-1.5 border border-[#DDD3C9] bg-white px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#231D1A] hover:border-[#93452B] transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C89F5D]/40 bg-[#C89F5D]/5 hover:bg-[#C89F5D]/15 text-[10px] font-medium tracking-[0.18em] uppercase text-[#C89F5D] transition-all duration-300 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#93452B]" />
-              <span className="hidden sm:inline">AI / Visual Search</span>
-              <Camera className="w-3.5 h-3.5 text-[#6E625B]" />
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>AI / Visual Search</span>
+              <Camera className="w-3.5 h-3.5 opacity-80" />
             </button>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative text-[#231D1A] hover:text-[#93452B]"
-              aria-label="Open bag"
+              aria-label="Shopping Bag"
+              className="relative inline-flex items-center justify-center p-2 text-[#F5F3EF] hover:text-[#C89F5D] transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
-              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#93452B] text-[9px] font-medium text-white">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C89F5D] text-[#0C0C0B] text-[10px] font-semibold flex items-center justify-center leading-none">
                 {totalBagCount}
               </span>
             </button>
@@ -358,186 +405,134 @@ export function CategoryCatalog({ slug, initialProducts }: CategoryCatalogProps)
         </div>
       </header>
 
-      {/* Category Details Banner */}
-      <section className="bg-[#F4EFEA] border-b border-[#E7DFD7]">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 py-8 flex flex-col sm:flex-row items-center gap-6">
-          <div className="h-24 w-24 sm:h-28 sm:w-28 rounded-full overflow-hidden border-2 border-[#E2D6CA] shrink-0 bg-[#EFEAE4]">
-            <img
-              src={info.image}
-              alt={info.title}
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="text-center sm:text-left">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#93452B]">
-              Category · {categoryProducts.length} Curated Pieces
-            </p>
-            <h1 className="mt-1 text-3xl sm:text-4xl font-semibold text-[#231D1A]">
-              {info.title}
-            </h1>
-            <p className="mt-1.5 text-sm text-[#5C5049] max-w-2xl">
-              {info.description}
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Elevated Editorial Hero Banner with Background Image + Circle Avatar */}
+      <section className="relative w-full h-[320px] md:h-[380px] overflow-hidden bg-[#141413]">
+        <img
+          src="/images/hero-shop-hd.jpg"
+          alt="Solène Luxe curated fashion boutique"
+          className="w-full h-full object-cover object-center opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0C0B] via-[#0C0C0B]/80 to-[#0C0C0B]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C0B] via-transparent to-[#0C0C0B]/30" />
 
-      {/* Toolbar with Filter Button */}
-      <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 py-5 border-b border-[#EDE6DF]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3 flex-1">
-            <button
-              type="button"
-              onClick={() => setFilterOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#231D1A] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-[#93452B] transition-colors shrink-0"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filter</span>
-              {activeFilterCount > 0 && (
-                <span className="ml-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#93452B] text-[10px] text-white">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-
-            <div className="relative flex-1 max-w-sm">
-              <Search className="w-4 h-4 text-[#8B7E74] absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search in ${info.title}...`}
-                className="w-full border border-[#D8CEC4] bg-white pl-9 pr-4 py-2 text-xs text-[#231D1A] placeholder:text-[#9A8E85] focus:border-[#93452B] focus:outline-none"
+        <div className="absolute inset-0 max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col justify-end pb-10 md:pb-12">
+          <div className="flex flex-col sm:flex-row items-center sm:items-end gap-5 sm:gap-6">
+            <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden border-2 border-[#C89F5D]/60 shrink-0 bg-[#1E1E1E] shadow-xl">
+              <img
+                src={info.image}
+                alt={info.title}
+                className="h-full w-full object-cover"
               />
             </div>
-          </div>
 
-          <p className="text-xs text-[#6E625B]">
-            Showing <strong>{filteredProducts.length}</strong> of{" "}
-            {categoryProducts.length} products
-          </p>
+            <div className="text-center sm:text-left max-w-xl">
+              <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#C89F5D] mb-2">
+                Category · {categoryProducts.length} Curated Pieces
+              </p>
+              <h1 className="text-3xl sm:text-5xl font-semibold text-[#F5F3EF] tracking-tight leading-[1.08]">
+                {info.title}
+              </h1>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Products Grid */}
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 sm:px-8 py-10">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => {
-            const isSaved = wishlist.includes(product.id);
-            return (
-              <div
-                key={product.id}
-                className="group flex flex-col bg-white border border-[#EDE6DF] overflow-hidden transition-shadow duration-200 hover:shadow-md"
-              >
-                <Link
-                  href={`/product/${product.id}`}
-                  className="relative aspect-[3/4] bg-[#EFEAE4] overflow-hidden block"
-                >
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="h-full w-full object-cover contrast-[1.06] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                  />
-                  {product.isNew && (
-                    <span className="absolute left-2 top-2 bg-[#93452B] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white">
-                      NEW
-                    </span>
-                  )}
-                  {!product.isNew && product.isSale && (
-                    <span className="absolute left-2 top-2 bg-[#231D1A] px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white">
-                      SALE
-                    </span>
-                  )}
-
+      {/* Redesigned Sticky Search & Filter Toolbar */}
+      <section className="sticky top-16 md:top-20 z-30 w-full bg-[#0C0C0B]/95 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 py-3 lg:py-0 lg:h-16">
+            {/* Left: Category Pill Tabs */}
+            <nav
+              aria-label="Product Categories"
+              className="flex items-center gap-5 sm:gap-7 overflow-x-auto pb-1 lg:pb-0 h-full"
+            >
+              {quickTabs.map((tab) => {
+                const active = isTabActive(tab);
+                return (
                   <button
+                    key={tab.key}
                     type="button"
-                    aria-label="Toggle wishlist"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setWishlist((prev) =>
-                        prev.includes(product.id)
-                          ? prev.filter((id) => id !== product.id)
-                          : [...prev, product.id]
-                      );
-                    }}
-                    className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#4E443E] hover:text-[#93452B]"
+                    onClick={() => handleTabClick(tab)}
+                    className={`relative py-2 lg:h-full inline-flex items-center text-[13px] font-medium tracking-[0.16em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? "text-[#C89F5D]"
+                        : "text-[#9A968E] hover:text-[#F5F3EF]"
+                    }`}
                   >
-                    <Heart
-                      className={`w-3.5 h-3.5 ${
-                        isSaved ? "fill-[#93452B] text-[#93452B]" : ""
+                    {tab.label}
+                    <span
+                      className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#C89F5D] transition-opacity ${
+                        active ? "opacity-100" : "opacity-0"
                       }`}
                     />
                   </button>
+                );
+              })}
+            </nav>
 
-                  <div className="absolute inset-x-2 bottom-2 flex gap-1.5 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleAddToCart(
-                          product,
-                          product.colors[0]?.name || "Default",
-                          product.sizes[0] || "One Size"
-                        );
-                        setCartOpen(true);
-                      }}
-                      className="flex-1 bg-[#FBF9F6]/95 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#231D1A] hover:bg-[#231D1A] hover:text-white transition-colors"
-                    >
-                      Add to Bag
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleTrackAffiliateClick(product);
-                      }}
-                      title={`Buy at ${product.partnerName}`}
-                      className="bg-[#93452B] px-2.5 py-1.5 text-white hover:bg-[#7A3721] transition-colors flex items-center justify-center"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                    </button>
-                  </div>
-                </Link>
-
-                <div className="p-3 text-center">
-                  <Link
-                    href={`/product/${product.id}`}
-                    className="block text-sm font-bold text-[#231D1A] truncate hover:text-[#93452B]"
-                  >
-                    {product.title}
-                  </Link>
-                  <div className="mt-0.5 flex items-center justify-center gap-1.5">
-                    <span className="text-xs font-semibold text-[#231D1A]">
-                      ${product.price.toFixed(2)}
-                    </span>
-                    {product.originalPrice && product.originalPrice > product.price && (
-                      <span className="text-[11px] text-[#A2958B] line-through">
-                        ${product.originalPrice.toFixed(2)}
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-2 flex items-center justify-center gap-1.5">
-                    {product.colors.slice(0, 4).map((swatch) => (
-                      <span
-                        key={swatch.name}
-                        title={swatch.name}
-                        className="h-3 w-3 rounded-full border border-[#D8CEC4]"
-                        style={{ backgroundColor: swatch.hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
+            {/* Right: Minimalist Inline Search, Filter Toggle & Count */}
+            <div className="flex items-center justify-between lg:justify-end gap-4 sm:gap-6">
+              <div className="relative flex-1 sm:w-64 lg:flex-initial">
+                <Search className="w-4 h-4 text-[#9A968E] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={`Search in ${info.title}...`}
+                  className="w-full bg-transparent border-b border-white/15 focus:border-[#C89F5D] py-1.5 pl-6 pr-2 text-sm text-[#F5F3EF] placeholder:text-[#9A968E]/70 outline-none transition-colors"
+                />
               </div>
-            );
-          })}
+
+              <button
+                type="button"
+                onClick={() => setFilterOpen(true)}
+                className="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.16em] uppercase text-[#F5F3EF] hover:text-[#C89F5D] transition-colors py-1.5 shrink-0 cursor-pointer"
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                <span>Filter</span>
+                {activeFilterCount > 0 && (
+                  <span className="ml-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#C89F5D] text-[10px] font-semibold text-[#0C0C0B]">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+
+              <span className="hidden sm:inline-block text-[13px] text-[#9A968E] tracking-[0.04em] whitespace-nowrap pl-4 border-l border-white/10">
+                Showing <strong className="text-[#F5F3EF]">{filteredProducts.length}</strong> of{" "}
+                {categoryProducts.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seamless Product Grid */}
+      <main className="max-w-[1440px] w-full mx-auto flex-1 px-4 sm:px-8 py-10 md:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12">
+          {filteredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              isSaved={wishlist.includes(product.id)}
+              onToggleWishlist={(id) =>
+                setWishlist((prev) =>
+                  prev.includes(id)
+                    ? prev.filter((item) => item !== id)
+                    : [...prev, id]
+                )
+              }
+              onQuickAdd={(p, color, size) => {
+                handleAddToCart(p, color, size);
+                setCartOpen(true);
+              }}
+              onTrackAffiliate={handleTrackAffiliateClick}
+            />
+          ))}
         </div>
 
         {filteredProducts.length === 0 && (
           <div className="text-center py-16">
-            <p className="text-sm text-[#6E625B]">
+            <p className="text-sm text-[#A3A3A3]">
               No products matched your selected filters.
             </p>
             <button
@@ -546,7 +541,7 @@ export function CategoryCatalog({ slug, initialProducts }: CategoryCatalogProps)
                 setQuery("");
                 setFilters(DEFAULT_FILTERS);
               }}
-              className="mt-3 border border-[#D8CEC4] bg-white px-5 py-2 text-xs uppercase tracking-[0.14em] text-[#231D1A] hover:border-[#93452B]"
+              className="mt-3 border border-[#2E2E2E] bg-[#161616] px-5 py-2 text-xs uppercase tracking-[0.14em] text-white hover:border-[#C89F5D]"
             >
               Clear All Filters
             </button>

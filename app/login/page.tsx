@@ -54,29 +54,30 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF9F6] text-[#231D1A] pb-20 lg:pb-0">
-      <header className="border-b border-[#EDE6DF] bg-white">
+    <div className="min-h-screen flex flex-col bg-[#0D0D0D] text-white pb-20 lg:pb-0">
+      <header className="border-b border-[#222222] bg-[#0A0A0A]">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-8 h-16 flex items-center justify-center lg:justify-between">
           <Link
             href="/"
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#5C5049] hover:text-[#93452B] transition-colors"
+            className="hidden lg:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Store</span>
           </Link>
           <Link
             href="/"
-            className="text-xl font-semibold tracking-[0.18em] text-[#231D1A]"
+            className="flex items-center gap-2 text-lg font-semibold tracking-[0.16em] text-white uppercase"
           >
-            SOLÈNE
+            <span className="text-[#C89F5D]">✦</span>
+            <span>SOLÈNE <span className="font-normal text-[#C89F5D]">LUXE</span></span>
           </Link>
           <div className="hidden lg:block w-24" />
         </div>
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md bg-white border border-[#E7DFD7] p-8">
-          <div className="flex border-b border-[#EDE6DF] mb-6">
+        <div className="w-full max-w-md bg-[#161616] border border-[#262626] p-8">
+          <div className="flex border-b border-[#262626] mb-6">
             <button
               type="button"
               onClick={() => {
@@ -85,8 +86,8 @@ export default function LoginPage() {
               }}
               className={`flex-1 pb-3 text-xs font-semibold uppercase tracking-[0.14em] border-b-2 transition-colors ${
                 mode === "login"
-                  ? "border-[#93452B] text-[#93452B]"
-                  : "border-transparent text-[#6E625B] hover:text-[#231D1A]"
+                  ? "border-[#C89F5D] text-[#C89F5D]"
+                  : "border-transparent text-[#8E8E8E] hover:text-white"
               }`}
             >
               Sign In
@@ -99,25 +100,25 @@ export default function LoginPage() {
               }}
               className={`flex-1 pb-3 text-xs font-semibold uppercase tracking-[0.14em] border-b-2 transition-colors ${
                 mode === "signup"
-                  ? "border-[#93452B] text-[#93452B]"
-                  : "border-transparent text-[#6E625B] hover:text-[#231D1A]"
+                  ? "border-[#C89F5D] text-[#C89F5D]"
+                  : "border-transparent text-[#8E8E8E] hover:text-white"
               }`}
             >
               Create Account
             </button>
           </div>
 
-          <h1 className="text-2xl font-semibold text-[#231D1A]">
-            {mode === "login" ? "Welcome Back" : "Join Solène"}
+          <h1 className="text-2xl font-semibold text-white">
+            {mode === "login" ? "Welcome Back" : "Join Solène Luxe"}
           </h1>
-          <p className="mt-1 text-xs text-[#6E625B]">
+          <p className="mt-1 text-xs text-[#A3A3A3]">
             {mode === "login"
               ? "Sign in to view your saved pieces, bag, and profile details."
               : "Create a customer account to save favorites and manage your profile."}
           </p>
 
           {error && (
-            <div className="mt-4 bg-[#93452B]/10 border border-[#93452B]/30 px-3.5 py-2.5 text-xs text-[#93452B]">
+            <div className="mt-4 bg-[#C89F5D]/15 border border-[#C89F5D]/40 px-3.5 py-2.5 text-xs text-[#E5C68D]">
               {error}
             </div>
           )}
@@ -125,7 +126,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {mode === "signup" && (
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.12em] text-[#5C5049] mb-1.5">
+                <label className="block text-[11px] uppercase tracking-[0.12em] text-[#CCCCCC] mb-1.5">
                   Full Name
                 </label>
                 <input
@@ -134,13 +135,13 @@ export default function LoginPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Sarah Lin"
-                  className="w-full border border-[#D8CEC4] bg-[#FBF9F6] px-3.5 py-2.5 text-sm text-[#231D1A] focus:border-[#93452B] focus:outline-none"
+                  className="w-full border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white focus:border-[#C89F5D] focus:outline-none"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.12em] text-[#5C5049] mb-1.5">
+              <label className="block text-[11px] uppercase tracking-[0.12em] text-[#CCCCCC] mb-1.5">
                 Email Address
               </label>
               <input
@@ -149,12 +150,12 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full border border-[#D8CEC4] bg-[#FBF9F6] px-3.5 py-2.5 text-sm text-[#231D1A] focus:border-[#93452B] focus:outline-none"
+                className="w-full border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white focus:border-[#C89F5D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.12em] text-[#5C5049] mb-1.5">
+              <label className="block text-[11px] uppercase tracking-[0.12em] text-[#CCCCCC] mb-1.5">
                 Password
               </label>
               <input
@@ -164,14 +165,14 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full border border-[#D8CEC4] bg-[#FBF9F6] px-3.5 py-2.5 text-sm text-[#231D1A] focus:border-[#93452B] focus:outline-none"
+                className="w-full border border-[#2E2E2E] bg-[#1A1A1A] px-3.5 py-2.5 text-sm text-white focus:border-[#C89F5D] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-[#93452B] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#7A3721] transition-colors disabled:opacity-60"
+              className="w-full bg-[#C89F5D] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0D0D0D] hover:bg-[#D9B477] transition-colors disabled:opacity-60"
             >
               {submitting
                 ? "Please wait..."
