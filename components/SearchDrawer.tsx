@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Search, Sparkles, Camera, X, Upload, ExternalLink, Loader2 } from "lucide-react";
 import type { Product, AISearchResult, ImageSearchMatch } from "@/lib/types";
@@ -8,6 +8,7 @@ import type { Product, AISearchResult, ImageSearchMatch } from "@/lib/types";
 interface SearchDrawerProps {
   open: boolean;
   products: Product[];
+  initialQuery?: string;
   onClose: () => void;
   onSelectProduct?: (product: Product) => void;
   onTrackAffiliateClick: (product: Product) => void;
@@ -88,13 +89,21 @@ function extractDominantColorsFromImage(file: File): Promise<string[]> {
 export function SearchDrawer({
   open,
   products,
+  initialQuery = "",
   onClose,
   onSelectProduct,
   onTrackAffiliateClick,
 }: SearchDrawerProps) {
   const [mode, setMode] = useState<SearchMode>("text");
-  const [textQuery, setTextQuery] = useState("");
+  const [textQuery, setTextQuery] = useState(initialQuery);
   const [aiQuery, setAiQuery] = useState("");
+
+  useEffect(() => {
+    if (open && initialQuery.trim()) {
+      setMode("text");
+      setTextQuery(initialQuery);
+    }
+  }, [open, initialQuery]);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiResult, setAiResult] = useState<AISearchResult | null>(null);
 

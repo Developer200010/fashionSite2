@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter, Merriweather, Poppins } from "next/font/google";
 import "./globals.css";
 import { PersistentMobileNav } from "@/components/PersistentMobileNav";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,11 +29,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="nike-volt" className={`${inter.variable} ${merriweather.variable} ${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#0D0D0D] text-white font-sans selection:bg-[#C89F5D]/25 selection:text-[#E5C68D]">
+    <html lang="en" data-theme="monochrome" className={`${inter.variable} ${merriweather.variable} ${poppins.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-white text-[#111111] font-sans selection:bg-[#111111]/15 selection:text-[#111111]">
         {children}
         <PersistentMobileNav />
-        <ThemeSwitcher />
       </body>
     </html>
   );

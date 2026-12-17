@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   Search,
   User,
   Heart,
   ShoppingBag,
+  ArrowLeft,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -30,19 +31,19 @@ const ANNOUNCEMENTS = [
 
 const HERO_SLIDES = [
   {
-    image: "/images/hero-editorial.jpg",
-    thumb: "/images/hero-editorial.jpg",
+    image: "/hero-img2/first%20image.jpg",
+    thumb: "/hero-img2/first%20image.jpg",
     eyebrow: "AUTUMN—WINTER",
     title: "Quiet Precision",
     subtitle: "Architectural wool coats and sculpted silhouettes.",
     cta: "Shop Tailoring",
     ctaHref: "/category/tops",
-    align: "object-cover object-top",
-    thumbAlign: "object-cover object-top",
+    align: "object-cover object-[50%_55%]",
+    thumbAlign: "object-cover object-center",
   },
   {
-    image: "/images/hero-knit-hd.jpg",
-    thumb: "/images/hero-knit-hd.jpg",
+    image: "/hero-img2/freestocks-_3Q3tsJ01nc-unsplash.jpg",
+    thumb: "/hero-img2/freestocks-_3Q3tsJ01nc-unsplash.jpg",
     eyebrow: "EVENING EDIT",
     title: "Fluid Form",
     subtitle: "Liquid silk-satin cut for effortless movement.",
@@ -52,30 +53,30 @@ const HERO_SLIDES = [
     thumbAlign: "object-cover object-center",
   },
   {
-    image: "/hero-img/pexels-cottonbro-7610408.jpg",
-    thumb: "/hero-img/pexels-cottonbro-7610408.jpg",
+    image: "/hero-img2/marjan-taghipour-1tjMpBTvFAA-unsplash.jpg",
+    thumb: "/hero-img2/marjan-taghipour-1tjMpBTvFAA-unsplash.jpg",
     eyebrow: "MONOCHROME TAILORING",
     title: "Sharp Contrast",
     subtitle: "Crisp poplin, pinstripe suiting, and structured cuts.",
     cta: "Shop Tailoring",
     ctaHref: "/category/tops",
-    align: "object-cover object-center",
-    thumbAlign: "object-cover object-center",
+    align: "object-cover object-top",
+    thumbAlign: "object-cover object-top",
   },
   {
-    image: "/hero-img/pexels-dhanno-21897118.jpg",
-    thumb: "/hero-img/pexels-dhanno-21897118.jpg",
+    image: "/hero-img2/fourthimg.jpg",
+    thumb: "/hero-img2/fourthimg.jpg",
     eyebrow: "LEATHER GOODS",
     title: "Iconic Carry",
     subtitle: "Hand-finished calfskin bags and timeless hardware.",
     cta: "View Bags",
     ctaHref: "/category/bags",
-    align: "object-cover object-center",
+    align: "object-cover object-[50%_55%]",
     thumbAlign: "object-cover object-center",
   },
   {
-    image: "/images/hero-shop-hd.jpg",
-    thumb: "/images/hero-shop-hd.jpg",
+    image: "/hero-img2/image5.jpg",
+    thumb: "/hero-img2/image5.jpg",
     eyebrow: "OUTERWEAR",
     title: "Elevated Layers",
     subtitle: "Timeless camel trenches built for every city.",
@@ -85,15 +86,15 @@ const HERO_SLIDES = [
     thumbAlign: "object-cover object-top",
   },
   {
-    image: "/hero-img/pexels-dhanno-21897313.jpg",
-    thumb: "/hero-img/pexels-dhanno-21897313.jpg",
+    image: "/hero-img2/tamara-bellis-UfETna4IUuY-unsplash.jpg",
+    thumb: "/hero-img2/tamara-bellis-UfETna4IUuY-unsplash.jpg",
     eyebrow: "SEASONAL STATEMENT",
     title: "Effortless Grace",
     subtitle: "Flowing pleated dresses paired with signature carryalls.",
     cta: "Shop Dresses",
     ctaHref: "/category/dresses",
-    align: "object-cover object-center",
-    thumbAlign: "object-cover object-center",
+    align: "object-cover object-top",
+    thumbAlign: "object-cover object-top",
   },
 ];
 
@@ -103,8 +104,9 @@ const DEPARTMENTS = [
     slug: "women" as const,
     title: "Women",
     tag: "Dresses, Tailoring & Leather Bags",
-    image: "/search/women.png",
-    alt: "Woman wearing navy wool coat, cream knitwear, and leather crossbody bag",
+    image: "/search2/women.jpg",
+    alt: "Woman in tailored red dress",
+    align: "object-cover object-top",
     href: "/shop/women",
     pills: [
       { label: "Tailoring", href: "/category/tops" },
@@ -117,8 +119,9 @@ const DEPARTMENTS = [
     slug: "men" as const,
     title: "Men",
     tag: "Outerwear, Shirts & Footwear",
-    image: "/search/men.png",
-    alt: "Man wearing tailored navy overcoat, charcoal turtleneck, and leather weekender",
+    image: "/search2/men.jpg",
+    alt: "Man wearing tailored coat and trousers",
+    align: "object-cover object-top",
     href: "/shop/men",
     pills: [
       { label: "Wool Coats", href: "/category/tops" },
@@ -131,8 +134,9 @@ const DEPARTMENTS = [
     slug: "kids" as const,
     title: "Kids",
     tag: "Organic Knits & Heritage Coats",
-    image: "/search/kid.png",
-    alt: "Kids wearing heritage wool coats and organic knit sweaters",
+    image: "/search2/kid.jpg",
+    alt: "Kids wearing casual graphic tees and denim",
+    align: "object-cover object-[50%_25%]",
     href: "/shop/kids",
     pills: [
       { label: "Organic Knits", href: "/shop/kids" },
@@ -143,18 +147,35 @@ const DEPARTMENTS = [
 ];
 
 const CATEGORIES: {
-  id: CategorySlug;
+  id: string;
   label: string;
+  href: string;
   image: string;
 }[] = [
-  { id: "dresses", label: "Dresses", image: "/images/prod-pleated-midi.jpg" },
-  { id: "tops", label: "Tops & Coats", image: "/images/prod-silk-blouse.jpg" },
-  { id: "bottoms", label: "Bottoms", image: "/images/cat-bottoms.jpg" },
-  { id: "bags", label: "Bags", image: "/images/prod-leather-bag.jpg" },
-  { id: "shoes", label: "Shoes", image: "/images/prod-strappy-heels.jpg" },
-  { id: "accessories", label: "Accessories", image: "/images/prod-gold-earrings.jpg" },
-  { id: "new-in", label: "New In", image: "/images/prod-wool-coat.jpg" },
-  { id: "sale", label: "Sale", image: "/images/prod-cashmere-knit.jpg" },
+  { id: "dresses", label: "Dresses", href: "/category/dresses", image: "/images/prod-pleated-midi.jpg" },
+  { id: "tops", label: "Tops & Coats", href: "/category/tops", image: "/images/prod-silk-blouse.jpg" },
+  { id: "bottoms", label: "Bottoms", href: "/category/bottoms", image: "/images/cat-bottoms.jpg" },
+  { id: "bags", label: "Leather Bags", href: "/category/bags", image: "/images/prod-leather-bag.jpg" },
+  { id: "shoes", label: "Footwear", href: "/category/shoes", image: "/images/prod-strappy-heels.jpg" },
+  { id: "accessories", label: "Fine Jewelry", href: "/category/accessories", image: "/images/prod-gold-earrings.jpg" },
+  { id: "new-in", label: "New In", href: "/category/new-in", image: "/images/prod-wool-coat.jpg" },
+  { id: "sale", label: "Seasonal Sale", href: "/category/sale", image: "/images/prod-cashmere-knit.jpg" },
+  { id: "silk-slips", label: "Silk Slips", href: "/category/dresses", image: "/images/prod-satin-slip.jpg" },
+  { id: "blazers", label: "Blazers", href: "/category/tops", image: "/images/prod-tailored-blazer.jpg" },
+  { id: "winter-boots", label: "Winter Boots", href: "/category/shoes", image: "/images/prod-leather-boots.jpg" },
+  { id: "mens-coats", label: "Men's Coats", href: "/shop/men", image: "/images/prod-men-coat.jpg" },
+  { id: "mens-shirts", label: "Men's Shirts", href: "/shop/men", image: "/images/prod-men-shirt.jpg" },
+  { id: "mens-trousers", label: "Men's Trousers", href: "/shop/men", image: "/images/prod-men-trousers.jpg" },
+  { id: "mens-bags", label: "Men's Bags", href: "/shop/men", image: "/images/prod-men-bag.jpg" },
+  { id: "mens-boots", label: "Men's Boots", href: "/shop/men", image: "/images/prod-men-boots.jpg" },
+  { id: "evening-edit", label: "Evening Edit", href: "/category/dresses", image: "/images/prod-w-dress-2.jpg" },
+  { id: "trench-wool", label: "Trench & Wool", href: "/category/tops", image: "/images/prod-w-coat-2.jpg" },
+  { id: "crossbody", label: "Crossbody Bags", href: "/category/bags", image: "/images/prod-w-bag-2.jpg" },
+  { id: "heels-mules", label: "Heels & Mules", href: "/category/shoes", image: "/images/prod-w-heels-2.jpg" },
+  { id: "eyewear-acc", label: "Eyewear & Acc.", href: "/category/accessories", image: "/images/prod-w-acc-2.jpg" },
+  { id: "kids-knits", label: "Kids' Knits", href: "/shop/kids", image: "/images/prod-kids-knit.jpg" },
+  { id: "kids-jackets", label: "Kids' Jackets", href: "/shop/kids", image: "/images/prod-kids-jacket.jpg" },
+  { id: "kids-dresses", label: "Kids' Dresses", href: "/shop/kids", image: "/images/prod-kids-dress.jpg" },
 ];
 
 const LUXE_PARTNERS = [
@@ -184,7 +205,20 @@ export function Storefront({ initialProducts }: StorefrontProps) {
 
   const [deptLayout, setDeptLayout] = useState<"accordion" | "lookbook">("lookbook");
   const [activeDept, setActiveDept] = useState<"women" | "men" | "kids">("women");
-  const [heroPaused, setHeroPaused] = useState(false);
+  const [heroSearchQuery, setHeroSearchQuery] = useState("");
+  const [showNavSearch, setShowNavSearch] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (!heroRef.current) return;
+      const rect = heroRef.current.getBoundingClientRect();
+      setShowNavSearch(rect.bottom <= 90);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -194,12 +228,11 @@ export function Storefront({ initialProducts }: StorefrontProps) {
   }, []);
 
   useEffect(() => {
-    if (heroPaused) return;
     const heroTimer = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
+    }, 3000);
     return () => clearInterval(heroTimer);
-  }, [heroPaused, heroIdx]);
+  }, [heroIdx]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -375,14 +408,22 @@ export function Storefront({ initialProducts }: StorefrontProps) {
           </div>
 
           <div className="hidden lg:flex items-center gap-7 shrink-0">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2.5 bg-[#191919] border border-[#2C2C2C] hover:border-[#C89F5D]/60 px-4 py-2.5 w-72 xl:w-96 text-left text-sm text-[#9E9E9E] transition-colors"
+            <div
+              className={`transition-all duration-300 ease-out overflow-hidden ${
+                showNavSearch
+                  ? "w-72 xl:w-96 opacity-100 translate-y-0"
+                  : "w-0 opacity-0 -translate-y-1 pointer-events-none"
+              }`}
             >
-              <Search className="w-4 h-4 text-[#9E9E9E] shrink-0" />
-              <span className="truncate">Search for products, styles, brands</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="flex items-center gap-2.5 bg-[#191919] border border-[#2C2C2C] hover:border-[#C89F5D]/60 px-4 py-2.5 w-72 xl:w-96 text-left text-sm text-[#9E9E9E] transition-colors cursor-pointer"
+              >
+                <Search className="w-4 h-4 text-[#9E9E9E] shrink-0" />
+                <span className="truncate">Search for products, styles, brands</span>
+              </button>
+            </div>
 
             <Link
               href="/account"
@@ -424,145 +465,147 @@ export function Storefront({ initialProducts }: StorefrontProps) {
         </div>
       </header>
 
-      {/* 3. Asymmetric Editorial Fashion Hero — 6-Image Lookbook Stage */}
+      {/* 3. Full-Width Editorial Lookbook Hero (Buttons Centered at Bottom, No Text) */}
       <section
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-        className="relative w-full bg-[#0A0A0A] overflow-hidden border-b border-white/10"
+        ref={heroRef}
+        className="relative w-full bg-[#111111] overflow-hidden border-b border-black/15"
         aria-label="Lookbook Stage Hero"
       >
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-146px)]">
-          {/* Left Panel (~42% / 5 of 12 cols): Editorial Storytelling Stage (below image on mobile) */}
-          <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-16 py-8 sm:py-12 lg:py-14 bg-[#0A0A0A] relative z-10 lg:border-r border-white/10">
-            {/* Center Dynamic Editorial Copy */}
-            <div className="my-auto py-4 lg:py-10 w-full">
-              <p className="text-[11px] sm:text-xs font-medium tracking-[0.28em] uppercase text-[#C89F5D] mb-4">
-                {currentHero.eyebrow}
-              </p>
-
-              <h1 className="font-merriweather text-4xl sm:text-5xl xl:text-[4rem] font-normal text-[#F5F3EF] leading-[1.08] tracking-tight mb-5">
-                {currentHero.title}
-              </h1>
-
-              <p className="text-xs sm:text-sm text-[#9A9690] font-light leading-relaxed sm:whitespace-nowrap mb-8">
-                {currentHero.subtitle}
-              </p>
-
-              {/* CTAs: Primary Solid Ivory + Secondary AI Search */}
-              <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-                <Link
-                  href={currentHero.ctaHref}
-                  className="btn-ivory inline-flex items-center gap-3 px-7 py-3.5 bg-[#F5F3EF] border border-[#F5F3EF] text-[#0A0A0A] text-[11px] font-semibold tracking-[0.2em] uppercase"
-                >
-                  <span>{currentHero.cta}</span>
-                  <ArrowRight className="btn-arrow w-4 h-4" />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setSearchOpen(true)}
-                  className="group inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#F5F3EF]/85 hover:text-[#C89F5D] transition-colors cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-[#C89F5D] group-hover:scale-110 transition-transform" />
-                  <span>AI &amp; Visual Search</span>
-                </button>
+        {/* Full-Width Sharp-Edged Image Carousel (3-Second Slide Animation) */}
+        <div className="relative w-full h-[460px] sm:h-[580px] lg:h-[calc(100vh-220px)] lg:min-h-[520px] overflow-hidden bg-[#141210]">
+          <div
+            className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translateX(-${heroIdx * 100}%)` }}
+          >
+            {HERO_SLIDES.map((slide) => (
+              <div
+                key={slide.image}
+                className="relative w-full h-full shrink-0"
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  className={`w-full h-full contrast-[1.03] saturate-[0.96] ${slide.align}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
               </div>
-            </div>
-
-            {/* Bottom Controls: Horizontal Progress Bar + Prev / Next Arrows */}
-            <div className="pt-8 lg:pt-0 flex items-center justify-between gap-6">
-              <div className="flex-1 max-w-[240px]">
-                <div className="progress-track w-full">
-                  <div
-                    key={heroIdx}
-                    className={`progress-fill is-running ${
-                      heroPaused ? "is-paused" : ""
-                    }`}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  aria-label="Previous look"
-                  onClick={() =>
-                    setHeroIdx(
-                      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                    )
-                  }
-                  className="w-10 h-10 border border-white/20 flex items-center justify-center text-[#F5F3EF] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-all cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next look"
-                  onClick={() =>
-                    setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length)
-                  }
-                  className="w-10 h-10 border border-white/20 flex items-center justify-center text-[#F5F3EF] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-all cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* Right Panel (~58% / 7 of 12 cols): Sharp Editorial Frame + 6-Thumbnail Filmstrip (above text on mobile) */}
-          <div className="order-1 lg:order-2 lg:col-span-7 flex flex-col justify-between bg-[#121212] relative border-b lg:border-b-0 border-white/10">
-            {/* Large Sharp-Edged Editorial Image Frame */}
-            <div className="relative w-full h-[380px] sm:h-[520px] lg:h-[calc(100%-116px)] lg:min-h-[500px] overflow-hidden bg-[#141210]">
-              {HERO_SLIDES.map((slide, idx) => (
-                <div
-                  key={slide.image}
-                  className={`hero-stage-slide ${
-                    heroIdx === idx ? "is-active" : ""
-                  }`}
-                >
-                  <img
-                    src={slide.image}
-                    alt={slide.title}
-                    className={`hero-stage-img ${slide.align}`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/45 via-transparent to-[#0A0A0A]/15" />
-                </div>
-              ))}
-            </div>
+          {/* Left / Right Navigation Arrows */}
+          <button
+            type="button"
+            aria-label="Previous look"
+            onClick={() =>
+              setHeroIdx(
+                (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+              )
+            }
+            className="hero-nav-btn hidden sm:flex absolute left-5 sm:left-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 backdrop-blur-md border border-black/15 shadow-xl items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] hover:scale-105 transition-all duration-200 cursor-pointer"
+          >
+            <ArrowLeft className="w-5 h-5 stroke-[1.75]" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next look"
+            onClick={() =>
+              setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+            }
+            className="hero-nav-btn hidden sm:flex absolute right-5 sm:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 backdrop-blur-md border border-black/15 shadow-xl items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] hover:scale-105 transition-all duration-200 cursor-pointer"
+          >
+            <ArrowRight className="w-5 h-5 stroke-[1.75]" />
+          </button>
 
-            {/* Interactive 6-Thumbnail Filmstrip */}
-            <div
-              className="w-full h-[76px] sm:h-[116px] bg-[#0A0A0A] border-t border-white/10 p-2 sm:p-3 grid grid-cols-6 gap-1.5 sm:gap-2.5"
-              role="tablist"
-              aria-label="Lookbook thumbnails"
+          {/* Center-Bottom Search Input + Action Buttons */}
+          <div className="absolute inset-x-0 bottom-6 sm:bottom-8 z-10 px-4 flex flex-col items-center gap-3.5">
+            {/* Sleek Floating Search Bar */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSearchOpen(true);
+              }}
+              className="w-full max-w-xl bg-white/95 backdrop-blur-md border border-black/15 rounded-full shadow-2xl pl-4 sm:pl-5 pr-1.5 py-1.5 flex items-center gap-2.5 transition-all focus-within:ring-2 focus-within:ring-black/25"
             >
-              {HERO_SLIDES.map((slide, idx) => {
-                const isActive = heroIdx === idx;
-                return (
-                  <button
-                    key={slide.eyebrow}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Slide ${idx + 1}: ${slide.title}`}
-                    onClick={() => setHeroIdx(idx)}
-                    className={`thumb-btn h-full w-full relative cursor-pointer ${
-                      isActive ? "is-active" : ""
-                    }`}
-                  >
-                    <img
-                      src={slide.thumb}
-                      alt={`${slide.title} thumbnail`}
-                      className={`w-full h-full ${slide.thumbAlign}`}
-                    />
-                    <span className="thumb-num absolute bottom-1 right-1 sm:right-1.5 text-[9px] tracking-widest font-medium text-[#F5F3EF] bg-[#0A0A0A]/75 px-1">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </button>
-                );
-              })}
+              <Search className="w-4 h-4 text-[#555555] shrink-0" />
+              <input
+                type="text"
+                value={heroSearchQuery}
+                onChange={(e) => setHeroSearchQuery(e.target.value)}
+                placeholder="Search dresses, coats, leather bags, or styles..."
+                className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-[#111111] placeholder:text-[#666666] outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Visual Search"
+                className="p-2 text-[#555555] hover:text-[#111111] transition-colors cursor-pointer shrink-0"
+              >
+                <Camera className="w-4 h-4" />
+              </button>
+              <button
+                type="submit"
+                aria-label="Search catalog"
+                className="h-9 px-4 sm:px-5 rounded-full bg-[#111111] text-white text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-[#333333] transition-colors cursor-pointer shrink-0"
+              >
+                Search
+              </button>
+            </form>
+
+            {/* Centered Buttons (Single Horizontal Row on Mobile & Desktop) */}
+            <div className="flex flex-nowrap items-center justify-center gap-2 sm:gap-4 w-full">
+              <Link
+                href={currentHero.ctaHref}
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-3 px-3.5 sm:px-7 py-2.5 sm:py-3.5 bg-[#111111] border border-[#111111] text-white text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] sm:tracking-[0.2em] uppercase whitespace-nowrap hover:bg-white hover:text-[#111111] transition-colors shadow-lg"
+              >
+                <span>{currentHero.cta}</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="hero-cta-dark inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3.5 bg-[#111111] border border-[#111111] text-white text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] sm:tracking-[0.18em] uppercase whitespace-nowrap hover:bg-[#222222] transition-colors shadow-lg cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" />
+                <span className="text-white">AI &amp; Visual Search</span>
+              </button>
             </div>
           </div>
+
+          {/* 3-Second Progress Bar at Bottom Edge */}
+          <div className="progress-track absolute bottom-0 inset-x-0 z-10 h-[2px]">
+            <div key={heroIdx} className="progress-fill is-running" />
+          </div>
+        </div>
+
+        {/* Interactive 6-Thumbnail Filmstrip (Full Width) */}
+        <div
+          className="w-full h-[76px] sm:h-[108px] bg-white border-t border-black/15 p-2 sm:p-3 grid grid-cols-6 gap-1.5 sm:gap-2.5"
+          role="tablist"
+          aria-label="Lookbook thumbnails"
+        >
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = heroIdx === idx;
+            return (
+              <button
+                key={slide.eyebrow}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                onClick={() => setHeroIdx(idx)}
+                className={`thumb-btn h-full w-full relative cursor-pointer ${
+                  isActive ? "is-active" : ""
+                }`}
+              >
+                <img
+                  src={slide.thumb}
+                  alt={`${slide.title} thumbnail`}
+                  className={`w-full h-full ${slide.thumbAlign}`}
+                />
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -592,48 +635,12 @@ export function Storefront({ initialProducts }: StorefrontProps) {
         </div>
       </section>
 
-      {/* 5. Shop By Category — Modern H&M Rectangular Editorial Tiles */}
-      <section className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 pt-12 pb-8">
-        <div className="flex items-end justify-between mb-6">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
-              Browse By Type
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              Shop By Category
-            </h2>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
-          {CATEGORIES.map(({ id, label, image }) => (
-            <Link
-              key={id}
-              href={`/category/${id}`}
-              className="group relative aspect-[3/4] overflow-hidden bg-[#181818] block"
-            >
-              <img
-                src={image}
-                alt={label}
-                className="h-full w-full object-cover contrast-[1.05] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-3">
-                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-white group-hover:text-[#E5C68D] transition-colors">
-                  {label}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. What You Are Searching For — Interactive Accordion & Lookbook Departments */}
+      {/* 5. What You Are Searching For — Full-Width Interactive Accordion & Lookbook Departments */}
       <section
-        className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 pt-6 pb-10"
+        className="w-full pt-10 pb-8"
         aria-label="Curated Departments"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 px-4 sm:px-8 mb-6">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
               Curated Departments
@@ -684,7 +691,7 @@ export function Storefront({ initialProducts }: StorefrontProps) {
           </div>
         </div>
 
-        {/* Interactive Cards Grid */}
+        {/* Interactive Cards Grid (Full Width, 0 Border Radius) */}
         <div
           className={
             deptLayout === "accordion" ? "layout-accordion" : "layout-lookbook"
@@ -692,17 +699,12 @@ export function Storefront({ initialProducts }: StorefrontProps) {
         >
           {DEPARTMENTS.map((dept) => {
             const isActive = activeDept === dept.slug;
-            const pieceCount = products.filter(
-              (p) => p.audience === dept.slug
-            ).length;
 
             return (
-              <article
+              <Link
                 key={dept.slug}
+                href={dept.href}
                 data-id={dept.slug}
-                tabIndex={0}
-                role="button"
-                aria-expanded={isActive}
                 onMouseEnter={() => {
                   if (
                     typeof window !== "undefined" &&
@@ -711,70 +713,89 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                     setActiveDept(dept.slug);
                   }
                 }}
-                onClick={() => setActiveDept(dept.slug)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveDept(dept.slug);
-                  }
-                }}
-                className={`dept-card group ${isActive ? "is-active" : ""}`}
+                className={`dept-card group block ${isActive ? "is-active" : ""}`}
               >
                 <img
                   src={dept.image}
                   alt={dept.alt}
-                  className="dept-img absolute inset-0 w-full h-full object-cover object-top"
+                  className={`dept-img absolute inset-0 w-full h-full ${dept.align}`}
                 />
 
                 {/* Bottom Gradient for text legibility while keeping subject clear */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/20 via-40% to-transparent" />
 
-                {/* Top Metadata Row */}
-                <div className="absolute top-6 left-6 right-6 flex items-center justify-end z-10">
-                  <span className="px-3 py-1 rounded-full text-[10px] tracking-[0.18em] uppercase bg-[#0A0A0A]/55 backdrop-blur-md border border-white/15 text-[#F5F3EF]/90">
-                    {pieceCount} {pieceCount === 1 ? "Piece" : "Pieces"}
-                  </span>
-                </div>
-
                 {/* Bottom Content */}
                 <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 z-10">
-                  <h3 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold text-[#F5F3EF] leading-none mb-2">
+                  <h3 className="text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold text-[#F5F3EF] leading-none">
                     {dept.title}
                   </h3>
-                  <p className="text-sm text-[#F5F3EF]/75 font-light tracking-wide">
-                    {dept.tag}
-                  </p>
 
                   {/* Expandable Details */}
                   <div className="dept-details">
                     <div className="dept-details-inner">
-                      <div className="flex flex-wrap gap-2 mb-5">
-                        {dept.pills.map((pill) => (
-                          <Link
-                            key={pill.label}
-                            href={pill.href}
-                            onClick={(e) => e.stopPropagation()}
-                            className="filter-pill px-3.5 py-1.5 rounded-full text-[11px] tracking-wider uppercase border border-white/20 bg-[#0A0A0A]/45 text-[#F5F3EF]/85"
-                          >
-                            {pill.label}
-                          </Link>
-                        ))}
-                      </div>
-
-                      <Link
-                        href={dept.href}
-                        onClick={(e) => e.stopPropagation()}
-                        className="cta-gold inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#C89F5D]/70 text-[11px] tracking-[0.2em] uppercase font-medium text-[#F5F3EF]"
-                      >
+                      <span className="cta-gold inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#C89F5D]/70 text-[11px] tracking-[0.2em] uppercase font-medium text-[#F5F3EF]">
                         <span>Explore Collection</span>
                         <ArrowRight className="arrow-icon w-4 h-4" />
-                      </Link>
+                      </span>
                     </div>
                   </div>
                 </div>
-              </article>
+              </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* 6. Shop By Category — 24+ Categories Infinite Horizontal Scroll */}
+      <section className="w-full pt-8 pb-10 overflow-hidden">
+        <div className="flex items-end justify-between px-4 sm:px-8 mb-6">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
+              Browse By Type
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Shop By Category
+            </h2>
+          </div>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D]"
+          >
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="marquee-wrapper w-full overflow-hidden">
+          <div className="category-marquee-track">
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1}
+                className="flex items-stretch gap-3 sm:gap-4 pr-3 sm:pr-4"
+              >
+                {CATEGORIES.map(({ id, label, href, image }) => (
+                  <Link
+                    key={`${dup}-${id}`}
+                    href={href}
+                    className="category-tile group relative w-[160px] sm:w-[190px] lg:w-[210px] shrink-0 aspect-[3/4] overflow-hidden bg-[#181818] block"
+                  >
+                    <img
+                      src={image}
+                      alt={label}
+                      className="h-full w-full object-cover object-top contrast-[1.05] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3">
+                      <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors">
+                        {label}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1047,6 +1068,7 @@ export function Storefront({ initialProducts }: StorefrontProps) {
       <SearchDrawer
         open={searchOpen}
         products={products}
+        initialQuery={heroSearchQuery}
         onClose={() => setSearchOpen(false)}
         onTrackAffiliateClick={handleTrackAffiliateClick}
       />

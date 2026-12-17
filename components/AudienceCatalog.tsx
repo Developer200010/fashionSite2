@@ -272,16 +272,16 @@ export function AudienceCatalog({
     <div className="min-h-screen flex flex-col bg-[#0C0C0B] text-[#F5F3EF] pb-16 lg:pb-0">
       {/* Top Sticky Navbar */}
       <header className="sticky top-0 z-40 w-full bg-[#0C0C0B]/85 backdrop-blur-md border-b border-white/10 font-poppins">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <div className="w-full px-5 sm:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] uppercase text-[#9A968E] hover:text-[#F5F3EF] transition-colors p-2 -ml-2"
+              className="inline-flex items-center gap-2 text-sm lg:text-base font-medium tracking-[0.14em] uppercase text-[#9A968E] hover:text-[#F5F3EF] transition-colors p-2 -ml-2"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">Home</span>
             </Link>
-            <div className="hidden lg:flex items-center gap-4 text-[11px] tracking-[0.18em] uppercase border-l border-white/15 pl-4">
+            <div className="hidden lg:flex items-center gap-6 text-base font-medium tracking-[0.12em] uppercase border-l border-white/15 pl-6">
               {(["women", "men", "kids"] as AudienceSlug[]).map((aud) => (
                 <Link
                   key={aud}
@@ -300,26 +300,26 @@ export function AudienceCatalog({
 
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg sm:text-xl tracking-[0.26em] font-semibold text-[#F5F3EF] hover:opacity-90 transition-opacity uppercase"
+            className="flex items-center gap-2.5 text-xl sm:text-2xl lg:text-[26px] tracking-[0.18em] font-semibold text-[#F5F3EF] hover:opacity-90 transition-opacity uppercase whitespace-nowrap"
           >
-            <span className="text-[#C89F5D] text-sm leading-none">✦</span>
+            <span className="text-[#C89F5D] text-xl sm:text-2xl leading-none">✦</span>
             <span>
               SOLÈNE{" "}
-              <span className="font-light tracking-[0.32em] text-[#C89F5D]">
+              <span className="font-normal text-[#C89F5D]">
                 LUXE
               </span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-4 sm:gap-6">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C89F5D]/40 bg-[#C89F5D]/5 hover:bg-[#C89F5D]/15 text-[10px] font-medium tracking-[0.18em] uppercase text-[#C89F5D] transition-all duration-300 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#C89F5D]/40 bg-[#C89F5D]/5 hover:bg-[#C89F5D]/15 text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase text-[#C89F5D] transition-all duration-300 cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4 h-4" />
               <span>AI / Visual Search</span>
-              <Camera className="w-3.5 h-3.5 opacity-80" />
+              <Camera className="w-4 h-4 opacity-80" />
             </button>
 
             <button
@@ -328,8 +328,8 @@ export function AudienceCatalog({
               aria-label="Shopping Bag"
               className="relative inline-flex items-center justify-center p-2 text-[#F5F3EF] hover:text-[#C89F5D] transition-colors cursor-pointer"
             >
-              <ShoppingBag className="w-5 h-5 stroke-[1.5]" />
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C89F5D] text-[#0C0C0B] text-[10px] font-semibold flex items-center justify-center leading-none">
+              <ShoppingBag className="w-[22px] h-[22px] stroke-[1.6]" />
+              <span className="absolute -top-0.5 -right-0.5 min-w-[20px] h-[20px] px-1 rounded-full bg-[#C89F5D] text-[#0C0C0B] text-[11px] font-semibold flex items-center justify-center leading-none">
                 {totalBagCount}
               </span>
             </button>
@@ -338,7 +338,7 @@ export function AudienceCatalog({
       </header>
 
       {/* Elevated Editorial Hero Banner with Background Image + Circle Avatar */}
-      <section className="relative w-full h-[320px] md:h-[380px] overflow-hidden bg-[#141413]">
+      <section className="collection-hero-banner relative w-full h-[320px] md:h-[380px] overflow-hidden bg-[#141413]">
         <img
           src={meta.bannerImage}
           alt={meta.title}
