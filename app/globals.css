@@ -169,10 +169,8 @@ body {
 }
 
 @media (max-width: 1023px) {
-  .dept-card.is-active .dept-details {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    margin-top: 1rem;
+  .dept-details {
+    display: none;
   }
 }
 

@@ -477,7 +477,7 @@ export function Storefront({ initialProducts }: StorefrontProps) {
             className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ transform: `translateX(-${heroIdx * 100}%)` }}
           >
-            {HERO_SLIDES.map((slide) => (
+            {HERO_SLIDES.map((slide, idx) => (
               <div
                 key={slide.image}
                 className="relative w-full h-full shrink-0"
@@ -485,6 +485,9 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                 <img
                   src={slide.image}
                   alt={slide.title}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  decoding="async"
                   className={`w-full h-full contrast-[1.03] saturate-[0.96] ${slide.align}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
@@ -601,6 +604,8 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                 <img
                   src={slide.thumb}
                   alt={`${slide.title} thumbnail`}
+                  loading="lazy"
+                  decoding="async"
                   className={`w-full h-full ${slide.thumbAlign}`}
                 />
               </button>
@@ -640,20 +645,20 @@ export function Storefront({ initialProducts }: StorefrontProps) {
         className="w-full pt-10 pb-8"
         aria-label="Curated Departments"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 px-4 sm:px-8 mb-6">
-          <div>
+        <div className="flex items-end justify-between gap-4 px-4 sm:px-8 mb-6">
+          <div className="min-w-0">
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#C89F5D]">
               Curated Departments
             </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h2 className="mt-1 text-[21px] sm:text-3xl font-semibold tracking-tight text-white whitespace-nowrap">
               What You Are Searching For
             </h2>
           </div>
 
-          {/* Right Controls: Layout Toggle + View All */}
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7">
+          {/* Right Controls: Layout Toggle + View All (Desktop Only) */}
+          <div className="hidden lg:flex items-center gap-7 shrink-0">
             <div
-              className="inline-flex items-center p-1 rounded-full bg-[#121212] border border-white/10"
+              className="hidden lg:inline-flex items-center p-1 rounded-full bg-[#121212] border border-white/10"
               role="group"
               aria-label="Layout view switcher"
             >
@@ -683,7 +688,7 @@ export function Storefront({ initialProducts }: StorefrontProps) {
 
             <Link
               href="/products"
-              className="editorial-link text-xs tracking-[0.2em] uppercase text-[#F5F3EF]/90 hover:text-[#C89F5D] transition-colors"
+              className="editorial-link text-xs tracking-[0.2em] uppercase text-[#F5F3EF]/90 hover:text-[#C89F5D] transition-colors whitespace-nowrap shrink-0"
             >
               <span>View All</span>
               <ArrowRight className="w-4 h-4 text-[#C89F5D]" />
@@ -718,6 +723,8 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                 <img
                   src={dept.image}
                   alt={dept.alt}
+                  loading="lazy"
+                  decoding="async"
                   className={`dept-img absolute inset-0 w-full h-full ${dept.align}`}
                 />
 
@@ -730,7 +737,7 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                     {dept.title}
                   </h3>
 
-                  {/* Expandable Details */}
+                  {/* Expandable Details (Desktop Only) */}
                   <div className="dept-details">
                     <div className="dept-details-inner">
                       <span className="cta-gold inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[#C89F5D]/70 text-[11px] tracking-[0.2em] uppercase font-medium text-[#F5F3EF]">
@@ -783,6 +790,8 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                     <img
                       src={image}
                       alt={label}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top contrast-[1.05] transition-transform duration-300 ease-out group-hover:scale-[1.05]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
