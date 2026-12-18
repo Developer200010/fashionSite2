@@ -1010,13 +1010,13 @@ export function Storefront({ initialProducts }: StorefrontProps) {
           const steps = [
             {
               num: "1",
-              title: "Ask AI Stylist",
-              desc: "Share your occasion, season, or budget in plain words.",
-              tag: "AI Assistant · Prompt",
+              title: "Ask AI to Find Clothes",
+              desc: "Tell AI what you want to wear or your budget.",
+              tag: "Step 01 · Ask AI",
               previewTitle: '"Winter wool coat under $200"',
-              previewSub: "Our AI Stylist understands occasion, season, and price limits.",
+              previewSub: "Tell AI your style, season, or budget in simple words.",
               image: "/images/how-ask-ai.jpg",
-              cta: "Ask AI Stylist",
+              cta: "Ask AI",
               action: "ai" as const,
               icon: Sparkles,
               pos: "left-[12.5%] top-[66%]",
@@ -1024,13 +1024,13 @@ export function Storefront({ initialProducts }: StorefrontProps) {
             },
             {
               num: "2",
-              title: "Curated Looks",
-              desc: "Get instant outfit matches with direct partner links.",
-              tag: "AI Assistant · Curate",
-              previewTitle: "Camel Wool Overcoat · COS ($189)",
-              previewSub: "Tap any curated link to view details or shop directly.",
+              title: "See AI Outfit Picks",
+              desc: "Get instant clothes & accessories picked for you.",
+              tag: "Step 02 · Outfit Picks",
+              previewTitle: "Camel Wool Overcoat · $189",
+              previewSub: "See matching clothes and accessories in seconds.",
               image: "/images/prod-wool-coat.jpg",
-              cta: "Ask AI Stylist",
+              cta: "Ask AI",
               action: "ai" as const,
               icon: SlidersHorizontal,
               pos: "left-[37.5%] top-[30%]",
@@ -1038,13 +1038,13 @@ export function Storefront({ initialProducts }: StorefrontProps) {
             },
             {
               num: "3",
-              title: "Visual Search",
-              desc: "Upload any runway or street-style photo in Search Bar.",
-              tag: "Visual Search · Snap",
-              previewTitle: "Upload Any Outfit Inspiration",
-              previewSub: "Snap or drop a photo to scan silhouettes, fabrics, and tones.",
+              title: "Search With Any Photo",
+              desc: "Upload a photo to find the same look.",
+              tag: "Step 03 · Photo Search",
+              previewTitle: "Upload Any Outfit Photo",
+              previewSub: "Take or upload a photo to find similar clothes.",
               image: "/images/how-search-bar.jpg",
-              cta: "Open Visual Search",
+              cta: "Search Photo",
               action: "search" as const,
               icon: Camera,
               pos: "left-[62.5%] top-[70%]",
@@ -1052,13 +1052,13 @@ export function Storefront({ initialProducts }: StorefrontProps) {
             },
             {
               num: "4",
-              title: "Exact Match & Shop",
-              desc: "Compare verified partner pieces and shop effortlessly.",
-              tag: "Visual Search · Match",
-              previewTitle: "98% Match · Trench Coat & Luna Bag",
-              previewSub: "Compare partner boutiques side-by-side in full-screen view.",
+              title: "Add to Bag & Buy",
+              desc: "Pick your size, add to bag, and check out.",
+              tag: "Step 04 · Shop Easy",
+              previewTitle: "Trench Coat & Luna Bag",
+              previewSub: "Pick your favorite item, add to bag, and buy.",
               image: "/images/prod-w-coat-2.jpg",
-              cta: "Open Search Bar",
+              cta: "Open Search",
               action: "search" as const,
               icon: ShoppingBag,
               pos: "left-[87.5%] top-[32%]",
@@ -1193,45 +1193,51 @@ export function Storefront({ initialProducts }: StorefrontProps) {
                 })}
               </div>
 
-              {/* Mobile / Tablet Vertical Connected Nodes */}
-              <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Mobile / Tablet Sticky-Stacking Overlapping Cards (No Links) */}
+              <div className="lg:hidden space-y-6 pb-8">
                 {steps.map((step, idx) => {
                   const Icon = step.icon;
-                  const isActive = activeProcessStep === idx;
+                  const stickyClass =
+                    idx === 0
+                      ? "top-20 z-10"
+                      : idx === 1
+                      ? "top-24 z-20"
+                      : idx === 2
+                      ? "top-28 z-30"
+                      : "top-32 z-40";
+
                   return (
-                    <button
+                    <div
                       key={`mob-${step.num}`}
-                      type="button"
-                      onClick={() => {
-                        setActiveProcessStep(idx);
-                        if (step.action === "ai") {
-                          window.dispatchEvent(new Event("solene-open-ai-chat"));
-                        } else {
-                          setSearchOpen(true);
-                        }
-                      }}
-                      className={`hiw-node-card relative text-left p-5 bg-[#141414] border transition-all ${
-                        isActive ? "border-[#111111]" : "border-[#242424]"
-                      }`}
+                      className={`sticky ${stickyClass} bg-[#141414] border border-[#242424] shadow-lg overflow-hidden`}
                     >
-                      <div className="flex items-center justify-between mb-3">
-                        <span
-                          className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                            isActive
-                              ? "hero-cta-dark bg-[#111111] text-white"
-                              : "bg-white text-[#111111] border border-[#D4D4D4]"
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
-                        </span>
-                        <span className="text-3xl font-bold text-black/10">
+                      <div className="relative aspect-[4/3] w-full bg-[#181818] overflow-hidden">
+                        <img
+                          src={step.image}
+                          alt={step.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <div className="p-5 flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <span className="hero-cta-dark w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="text-base font-semibold text-white truncate">
+                              {step.title}
+                            </h3>
+                            <p className="text-xs text-[#A3A3A3] truncate mt-0.5">
+                              {step.desc}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="text-2xl font-bold text-black/15 shrink-0">
                           0{step.num}
                         </span>
                       </div>
-                      <h3 className="text-base font-semibold text-white">
-                        {step.title}
-                      </h3>
-                    </button>
+                    </div>
                   );
                 })}
               </div>
