@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   ExternalLink,
   ShoppingBag,
   Check,
@@ -158,44 +159,44 @@ export function ProductDetailView({
     <div className="min-h-screen flex flex-col bg-[#0D0D0D] text-white pb-16 lg:pb-0">
       {/* Single-line Header */}
       <header className="sticky top-0 z-30 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[#222222] font-poppins">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 h-16 flex items-center justify-center lg:justify-between gap-4 whitespace-nowrap">
+        <div className="w-full px-5 sm:px-10 h-[76px] flex items-center justify-center lg:justify-between gap-6 whitespace-nowrap">
           <div className="hidden lg:flex items-center gap-4">
             <Link
               href={`/category/${product.category}`}
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
+              className="inline-flex items-center gap-2 text-sm lg:text-base font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span>{product.category}</span>
             </Link>
           </div>
 
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg font-semibold tracking-[0.16em] text-white uppercase"
+            className="flex items-center gap-2.5 text-2xl sm:text-[26px] font-semibold tracking-[0.18em] text-white uppercase"
           >
-            <span className="text-[#C89F5D]">✦</span>
+            <span className="text-[#C89F5D] text-2xl leading-none">✦</span>
             <span>SOLÈNE <span className="font-normal text-[#C89F5D]">LUXE</span></span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-1.5 border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-white hover:border-[#C89F5D] transition-colors"
+              className="hero-cta-dark inline-flex items-center gap-2 rounded-full border border-[#111111] bg-[#111111] px-5 py-2.5 text-[13px] font-medium uppercase tracking-[0.14em] text-white transition-opacity hover:opacity-90 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#C89F5D]" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Search</span>
-              <Camera className="w-3.5 h-3.5 text-[#A3A3A3]" />
+              <Camera className="w-4 h-4 text-white/80" />
             </button>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative text-white hover:text-[#C89F5D]"
+              className="relative text-white hover:text-[#C89F5D] transition-colors cursor-pointer"
               aria-label="Open bag"
             >
-              <ShoppingBag className="w-5 h-5 stroke-[1.6]" />
-              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#C89F5D] text-[9px] font-bold text-[#0D0D0D]">
+              <ShoppingBag className="w-[22px] h-[22px] stroke-[1.6]" />
+              <span className="absolute -right-2 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#C89F5D] text-[11px] font-bold text-[#0D0D0D]">
                 {totalBagCount}
               </span>
             </button>
@@ -396,6 +397,16 @@ export function ProductDetailView({
               <p className="text-[11px] text-center text-[#8E8E8E]">
                 Affiliate link · Checkout is completed directly on {product.partnerName}.
               </p>
+
+              <div className="pt-1 text-center">
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C89F5D] underline underline-offset-4 decoration-current/60 hover:opacity-75 transition-opacity"
+                >
+                  <span>Choose another product</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
             {/* H&M-Style Product Accordions */}

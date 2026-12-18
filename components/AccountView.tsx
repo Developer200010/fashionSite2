@@ -55,31 +55,31 @@ export function AccountView({ user, allProducts }: AccountViewProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0D0D0D] text-white pb-20 lg:pb-0">
-      <header className="border-b border-[#222222] bg-[#0A0A0A]">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 h-16 flex items-center justify-between">
+      <header className="border-b border-[#222222] bg-[#0A0A0A] font-poppins">
+        <div className="w-full px-5 sm:px-10 h-[76px] flex items-center justify-between">
           <Link
             href="/"
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
+            className="hidden lg:inline-flex items-center gap-2 text-sm lg:text-base font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             <span>Storefront</span>
           </Link>
           <div className="w-16 lg:hidden" />
 
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg font-semibold tracking-[0.16em] text-white uppercase"
+            className="flex items-center gap-2.5 text-2xl sm:text-[26px] font-semibold tracking-[0.18em] text-white uppercase"
           >
-            <span className="text-[#C89F5D]">✦</span>
+            <span className="text-[#C89F5D] text-2xl leading-none">✦</span>
             <span>SOLÈNE <span className="font-normal text-[#C89F5D]">LUXE</span></span>
           </Link>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors"
+            className="inline-flex items-center gap-2 text-sm lg:text-base font-medium uppercase tracking-[0.14em] text-[#CCCCCC] hover:text-[#C89F5D] transition-colors cursor-pointer"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-4 h-4" />
             <span className="hidden sm:inline">Sign Out</span>
           </button>
         </div>

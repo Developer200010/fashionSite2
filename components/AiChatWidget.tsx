@@ -117,6 +117,12 @@ export function AiChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const handleOpenChat = () => setOpen(true);
+    window.addEventListener("solene-open-ai-chat", handleOpenChat);
+    return () => window.removeEventListener("solene-open-ai-chat", handleOpenChat);
+  }, []);
+
+  useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
