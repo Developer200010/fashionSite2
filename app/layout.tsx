@@ -3,6 +3,7 @@ import { Inter, Merriweather, Poppins } from "next/font/google";
 import "./globals.css";
 import { PersistentMobileNav } from "@/components/PersistentMobileNav";
 import { WishlistPanel } from "@/components/WishlistPanel";
+import { AiChatWidget } from "@/components/AiChatWidget";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <PersistentMobileNav />
         <WishlistPanel />
+        <AiChatWidget />
       </body>
     </html>
   );

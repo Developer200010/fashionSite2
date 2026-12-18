@@ -127,7 +127,7 @@ export function SearchDrawer({
           p.season.some((s) => s.toLowerCase().includes(q))
         );
       })
-    : products.slice(0, 5);
+    : products;
 
   const runAiSearch = async (promptText: string) => {
     const query = promptText.trim();
@@ -171,52 +171,52 @@ export function SearchDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 pt-8 sm:pt-12 md:pt-20 pb-20 lg:pb-0 px-3 sm:px-4"
+      className="fixed inset-0 z-50 bg-white/80 backdrop-blur-2xl flex flex-col"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl bg-[#121212] border border-[#2A2A2A] shadow-2xl overflow-hidden max-h-[calc(100vh-96px)] md:max-h-[85vh] flex flex-col text-white"
+        className="w-full h-full flex flex-col text-white"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Mode Tabs */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#262626] px-3 sm:px-6 py-3.5 sm:py-4 bg-[#0A0A0A]">
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+        {/* Top Mode Tabs (Full Width) */}
+        <div className="flex items-center justify-between gap-2 border-b border-[#262626] px-4 sm:px-8 py-4 bg-[#0A0A0A]/90 backdrop-blur-md">
+          <div className="flex items-center gap-2 overflow-x-auto">
             <button
               type="button"
               onClick={() => setMode("text")}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 mode === "text"
                   ? "bg-white text-[#0D0D0D]"
                   : "bg-[#1A1A1A] text-[#CCCCCC] border border-[#2E2E2E] hover:border-[#C89F5D]"
               }`}
             >
-              <Search className="w-3.5 h-3.5 shrink-0" />
+              <Search className="w-4 h-4 shrink-0" />
               <span>Search</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMode("ai")}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 mode === "ai"
                   ? "bg-[#C89F5D] text-[#0D0D0D]"
                   : "bg-[#1A1A1A] text-[#CCCCCC] border border-[#2E2E2E] hover:border-[#C89F5D]"
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>AI Style</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMode("image")}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 mode === "image"
                   ? "bg-white text-[#0D0D0D]"
                   : "bg-[#1A1A1A] text-[#CCCCCC] border border-[#2E2E2E] hover:border-[#C89F5D]"
               }`}
             >
-              <Camera className="w-3.5 h-3.5 shrink-0" />
+              <Camera className="w-4 h-4 shrink-0" />
               <span>Visual</span>
             </button>
           </div>
@@ -224,52 +224,52 @@ export function SearchDrawer({
           <button
             onClick={onClose}
             aria-label="Close search"
-            className="text-[#A3A3A3] hover:text-white transition-colors shrink-0 p-1"
+            className="text-[#A3A3A3] hover:text-white transition-colors shrink-0 p-1.5 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-6 h-6" />
           </button>
         </div>
 
-        {/* Search Input Area */}
-        <div className="p-6 border-b border-[#242424]">
+        {/* Full-Width Large Search Input Area */}
+        <div className="px-4 sm:px-8 py-5 sm:py-6 border-b border-[#242424] bg-[#0A0A0A]/80 backdrop-blur-md">
           {mode === "text" && (
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#8E8E8E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="relative w-full">
+              <Search className="w-5 h-5 text-[#8E8E8E] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={textQuery}
                 onChange={(e) => setTextQuery(e.target.value)}
                 placeholder="Search dresses, wool coats, leather bags, partner stores..."
                 autoFocus
-                className="w-full border border-[#2E2E2E] bg-[#1A1A1A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-[#7A7A7A] focus:border-[#C89F5D] focus:outline-none"
+                className="w-full border border-[#2E2E2E] bg-[#1A1A1A] pl-12 pr-5 py-4 sm:py-5 text-base sm:text-xl text-white placeholder:text-[#7A7A7A] focus:border-[#C89F5D] focus:outline-none"
               />
             </div>
           )}
 
           {mode === "ai" && (
-            <div>
+            <div className="w-full">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   runAiSearch(aiQuery);
                 }}
-                className="flex gap-2"
+                className="flex gap-3"
               >
                 <div className="relative flex-1">
-                  <Sparkles className="w-4 h-4 text-[#C89F5D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Sparkles className="w-5 h-5 text-[#C89F5D] absolute left-4 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={aiQuery}
                     onChange={(e) => setAiQuery(e.target.value)}
                     placeholder="Ask our stylist: e.g. 'I want a cloth for winter' or 'dinner outfit under $220'"
                     autoFocus
-                    className="w-full border border-[#2E2E2E] bg-[#1A1A1A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-[#7A7A7A] focus:border-[#C89F5D] focus:outline-none"
+                    className="w-full border border-[#2E2E2E] bg-[#1A1A1A] pl-12 pr-5 py-4 sm:py-5 text-base sm:text-xl text-white placeholder:text-[#7A7A7A] focus:border-[#C89F5D] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={aiLoading}
-                  className="bg-[#C89F5D] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0D0D0D] hover:bg-[#D9B477] transition-colors disabled:opacity-60"
+                  className="bg-[#C89F5D] px-6 sm:px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#0D0D0D] hover:bg-[#D9B477] transition-colors disabled:opacity-60 shrink-0 cursor-pointer"
                 >
                   {aiLoading ? "Styling..." : "Ask AI"}
                 </button>
@@ -283,7 +283,7 @@ export function SearchDrawer({
                     key={example}
                     type="button"
                     onClick={() => runAiSearch(example)}
-                    className="border border-[#2E2E2E] bg-[#1A1A1A] px-2.5 py-1 text-xs text-[#CCCCCC] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors"
+                    className="border border-[#2E2E2E] bg-[#1A1A1A] px-3 py-1.5 text-xs text-[#CCCCCC] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors cursor-pointer"
                   >
                     {example}
                   </button>
@@ -307,9 +307,9 @@ export function SearchDrawer({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex flex-1 w-full items-center justify-center gap-3 border border-dashed border-[#383838] bg-[#1A1A1A] px-6 py-5 text-sm text-[#CCCCCC] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors"
+                className="flex flex-1 w-full items-center justify-center gap-3 border border-dashed border-[#383838] bg-[#1A1A1A] px-6 py-6 text-sm sm:text-base text-[#CCCCCC] hover:border-[#C89F5D] hover:text-[#C89F5D] transition-colors cursor-pointer"
               >
-                <Upload className="w-4 h-4" />
+                <Upload className="w-5 h-5" />
                 <span>Upload an outfit or garment photo to find visual matches</span>
               </button>
 
@@ -341,16 +341,16 @@ export function SearchDrawer({
           )}
         </div>
 
-        {/* Results */}
-        <div className="flex-1 overflow-y-auto p-6">
+        {/* Full-Width Results Grid */}
+        <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 pb-24 lg:pb-10">
           {mode === "text" && (
             <>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3] mb-4">
+              <p className="text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-5">
                 {textQuery.trim()
                   ? `${textResults.length} matching pieces`
-                  : "Popular Curations"}
+                  : `All Curated Pieces (${textResults.length})`}
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
                 {textResults.map((p) => (
                   <div key={p.id} className="group text-left">
                     <Link
