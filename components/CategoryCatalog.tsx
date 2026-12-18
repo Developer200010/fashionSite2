@@ -447,7 +447,7 @@ export function CategoryCatalog({ slug, initialProducts }: CategoryCatalogProps)
             {/* Left: Category Pill Tabs */}
             <nav
               aria-label="Product Categories"
-              className="flex items-center gap-5 sm:gap-7 overflow-x-auto pb-1 lg:pb-0 h-full"
+              className="no-scrollbar flex items-center gap-5 sm:gap-7 overflow-x-auto pb-1 lg:pb-0 h-full"
             >
               {quickTabs.map((tab) => {
                 const active = isTabActive(tab);
@@ -510,8 +510,8 @@ export function CategoryCatalog({ slug, initialProducts }: CategoryCatalogProps)
       </section>
 
       {/* Seamless Product Grid */}
-      <main className="max-w-[1440px] w-full mx-auto flex-1 px-4 sm:px-8 py-10 md:py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12">
+      <main className="max-w-[1440px] w-full mx-auto flex-1 px-3 sm:px-8 py-6 sm:py-10 md:py-14">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-12">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
