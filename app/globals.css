@@ -35,6 +35,15 @@ body {
   background: #c89f5d;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Curated Departments: Accordion & Lookbook Editorial Section */
 :root {
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);

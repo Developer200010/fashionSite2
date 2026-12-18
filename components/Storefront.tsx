@@ -15,6 +15,12 @@ import {
   Camera,
 } from "lucide-react";
 import type { Product, CartItem, CategorySlug } from "@/lib/types";
+import {
+  readWishlistIds,
+  toggleWishlistId,
+  WISHLIST_UPDATED_EVENT,
+  WISHLIST_OPEN_EVENT,
+} from "@/lib/wishlist";
 import { CartDrawer } from "./CartDrawer";
 import { SearchDrawer } from "./SearchDrawer";
 import { ProductCard } from "./ProductCard";
@@ -249,12 +255,18 @@ export function Storefront({ initialProducts }: StorefrontProps) {
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem("solene_cart");
-      const savedWish = localStorage.getItem("solene_wishlist");
       if (savedCart) setCart(JSON.parse(savedCart));
-      if (savedWish) setWishlist(JSON.parse(savedWish));
     } catch {
       // ignore
     }
+    const syncWish = () => setWishlist(readWishlistIds());
+    syncWish();
+    window.addEventListener(WISHLIST_UPDATED_EVENT, syncWish);
+    window.addEventListener("storage", syncWish);
+    return () => {
+      window.removeEventListener(WISHLIST_UPDATED_EVENT, syncWish);
+      window.removeEventListener("storage", syncWish);
+    };
   }, []);
 
   useEffect(() => {
@@ -266,18 +278,8 @@ export function Storefront({ initialProducts }: StorefrontProps) {
     }
   }, [cart]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("solene_wishlist", JSON.stringify(wishlist));
-    } catch {
-      // ignore
-    }
-  }, [wishlist]);
-
   const toggleWishlist = (id: string) => {
-    setWishlist((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    setWishlist(toggleWishlistId(id));
   };
 
   const handleAddToCart = (product: Product, color: string, size: string) => {
@@ -435,16 +437,27 @@ export function Storefront({ initialProducts }: StorefrontProps) {
 
             <button
               type="button"
-              onClick={() => {
-                setWishlistOnly((prev) => !prev);
-                const el = document.getElementById("catalog-section");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-              }}
-              className={`flex flex-col items-center text-[13px] transition-colors ${
-                wishlistOnly ? "text-[#C89F5D]" : "text-[#E5E5E5] hover:text-[#C89F5D]"
+              onClick={() =>
+                window.dispatchEvent(new Event(WISHLIST_OPEN_EVENT))
+              }
+              className={`flex flex-col items-center text-[13px] transition-colors cursor-pointer ${
+                wishlist.length > 0
+                  ? "text-[#111111] font-semibold"
+                  : "text-[#E5E5E5] hover:text-[#C89F5D]"
               }`}
             >
-              <Heart className="w-[22px] h-[22px] stroke-[1.6] mb-0.5" />
+              <div className="relative">
+                <Heart
+                  className={`w-[22px] h-[22px] stroke-[1.6] mb-0.5 ${
+                    wishlist.length > 0 ? "fill-current" : ""
+                  }`}
+                />
+                {wishlist.length > 0 && (
+                  <span className="absolute -right-2 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#111111] text-[9px] font-bold text-white">
+                    {wishlist.length}
+                  </span>
+                )}
+              </div>
               <span>Wishlist</span>
             </button>
 
@@ -928,7 +941,7 @@ export function Storefront({ initialProducts }: StorefrontProps) {
           </Link>
         </div>
 
-        <div className="w-full flex overflow-x-auto snap-x snap-mandatory gap-[1px] bg-[#242424] border-y border-[#242424]">
+        <div className="no-scrollbar w-full flex overflow-x-auto snap-x snap-mandatory gap-[1px] bg-[#242424] border-y border-[#242424]">
           {topProducts.map((product) => (
             <div
               key={`top-${product.id}`}

@@ -11,6 +11,11 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import type { AudienceSlug, CartItem, Product } from "@/lib/types";
+import {
+  readWishlistIds,
+  toggleWishlistId,
+  WISHLIST_UPDATED_EVENT,
+} from "@/lib/wishlist";
 import { CartDrawer } from "./CartDrawer";
 import { SearchDrawer } from "./SearchDrawer";
 import { ProductCard } from "./ProductCard";
@@ -66,12 +71,18 @@ export function AudienceCatalog({
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem("solene_cart");
-      const savedWish = localStorage.getItem("solene_wishlist");
       if (savedCart) setCart(JSON.parse(savedCart));
-      if (savedWish) setWishlist(JSON.parse(savedWish));
     } catch {
       // ignore
     }
+    const syncWish = () => setWishlist(readWishlistIds());
+    syncWish();
+    window.addEventListener(WISHLIST_UPDATED_EVENT, syncWish);
+    window.addEventListener("storage", syncWish);
+    return () => {
+      window.removeEventListener(WISHLIST_UPDATED_EVENT, syncWish);
+      window.removeEventListener("storage", syncWish);
+    };
   }, []);
 
   useEffect(() => {
@@ -81,14 +92,6 @@ export function AudienceCatalog({
       // ignore
     }
   }, [cart]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("solene_wishlist", JSON.stringify(wishlist));
-    } catch {
-      // ignore
-    }
-  }, [wishlist]);
 
   const handleAddToCart = (product: Product, color: string, size: string) => {
     setCart((prev) => {
@@ -470,13 +473,7 @@ export function AudienceCatalog({
               key={product.id}
               product={product}
               isSaved={wishlist.includes(product.id)}
-              onToggleWishlist={(id) =>
-                setWishlist((prev) =>
-                  prev.includes(id)
-                    ? prev.filter((item) => item !== id)
-                    : [...prev, id]
-                )
-              }
+              onToggleWishlist={(id) => setWishlist(toggleWishlistId(id))}
               onQuickAdd={(p, color, size) => {
                 handleAddToCart(p, color, size);
                 setCartOpen(true);

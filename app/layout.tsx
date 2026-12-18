@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Merriweather, Poppins } from "next/font/google";
 import "./globals.css";
 import { PersistentMobileNav } from "@/components/PersistentMobileNav";
+import { WishlistPanel } from "@/components/WishlistPanel";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-white text-[#111111] font-sans selection:bg-[#111111]/15 selection:text-[#111111]">
         {children}
         <PersistentMobileNav />
+        <WishlistPanel />
       </body>
     </html>
   );
